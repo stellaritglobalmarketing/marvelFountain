@@ -318,7 +318,7 @@ export const resources: Resource[] = [
         name: "show_in_gallery",
         label: "Show on the Gallery page",
         type: "checkbox",
-        help: "Untick for categories that have their own page, like “Press & Media”.",
+        help: "Untick for categories that have their own page.",
       },
     ],
     deleteWarning: "Every photo in this category will be deleted too.",
@@ -387,7 +387,6 @@ export const settingGroups: {
       { k: "hero_image_products", label: "Products page", type: "image" },
       { k: "hero_image_projects", label: "Projects page", type: "image" },
       { k: "hero_image_gallery", label: "Gallery page", type: "image" },
-      { k: "hero_image_press", label: "Press & Media page", type: "image" },
     ],
   },
   {

@@ -1,4 +1,5 @@
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 import { getSettings } from "@/lib/queries";
 
 // WhatsApp-enquiry + call buttons. Numbers come from admin → Contact & Banners.
@@ -24,7 +25,7 @@ export default async function EnquiryButtons({ product, className = "" }: { prod
           rel="noopener noreferrer"
           className={`${base} bg-[#25D366] text-white shadow-[0_10px_24px_rgba(37,211,102,0.3)] hover:shadow-[0_14px_30px_rgba(37,211,102,0.45)]`}
         >
-          <MessageCircle size={17} /> Enquire on WhatsApp
+          <WhatsAppIcon size={18} /> Enquire on WhatsApp
         </a>
       )}
       {tel && (

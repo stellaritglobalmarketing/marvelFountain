@@ -82,12 +82,25 @@ INSERT INTO collections (category_id, title, home_title, subtitle, href, image, 
 DELETE FROM menu_links WHERE menu IN ('header_products_recommended', 'footer_products');
 INSERT INTO menu_links (menu, label, href, sort_order) VALUES
 ('footer_products', 'Musical Dancing Fountains', '/products/musical-dancing-fountain', 1),
-('footer_products', 'Musical Fountains', '/products/musical-dancing-fountain', 2),
-('footer_products', 'Floating Fountains', '/products/floating-fountain', 3),
-('footer_products', 'Wall Fountains', '/products', 4),
-('footer_products', 'Programmable Fountains', '/products/programmable-fountain', 5),
+('footer_products', 'Floating Fountains', '/products/floating-fountain', 2),
+('footer_products', 'Programmable Fountains', '/products/programmable-fountain', 3),
+('footer_products', 'Laminar Jet Fountains', '/products/laminar-jet-fountain', 4),
+('footer_products', 'Dry Deck Fountains', '/products/dry-deck-fountain', 5),
+('footer_products', 'Dome Fountains', '/products/dome-fountain', 6),
 ('header_products_recommended', 'Musical Dancing Fountains', '/products/musical-dancing-fountain', 1),
 ('header_products_recommended', 'Musical Fountains', '/products/musical-dancing-fountain', 2),
 ('header_products_recommended', 'Floating Fountains', '/products/floating-fountain', 3);
+
+-- Home page hero slider: PDF photos instead of the old garden / entrance / wall slides
+DELETE FROM hero_slides;
+INSERT INTO hero_slides (eyebrow, title, subtitle, href, video, image, sort_order) VALUES
+('Lakes · Ponds', 'Floating Fountains', 'Powerful water jets that float on lakes and ponds, lit up beautifully at night.', '/products/floating-fountain', NULL, '/media/products/floating-fountain-3.jpg', 1),
+('Water · Light · Sound', 'Musical Fountains', 'Water jets dancing in perfect sync with music and colourful lighting.', '/products/musical-dancing-fountain', NULL, '/media/products/musical-dancing-fountain-1.jpg', 2),
+('Signature Effect', 'Foam Fountains', 'Dense, bubbly white water columns with vibrant lighting.', '/products/foam-fountain', NULL, '/media/products/foam-fountain-1.jpg', 3);
+
+-- Press & Media page removed
+DELETE FROM menu_links WHERE href = '/press';
+DELETE FROM gallery_categories WHERE name = 'Press & Media';
+DELETE FROM settings WHERE k = 'hero_image_press';
 
 COMMIT;

@@ -4,7 +4,8 @@ import Reveal from "@/components/Reveal";
 import Breadcrumb from "@/components/Breadcrumb";
 import ContactForm from "@/components/ContactForm";
 import EnquiryButtons from "@/components/EnquiryButtons";
-import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { getSettings } from "@/lib/queries";
 import type { Metadata } from "next";
 
@@ -17,14 +18,14 @@ export default async function ContactPage() {
   const settings = await getSettings();
   const phones = [settings.contact_phone, settings.contact_phone_2].filter(Boolean) as string[];
   const emails = [settings.contact_email, settings.contact_email_2].filter(Boolean) as string[];
-  const contactInfo = [
-    { Icon: MapPin, label: "Address", value: settings.contact_address || MAP_ADDRESS, href: undefined },
-    ...phones.map((p) => ({ Icon: Phone, label: "Phone", value: p, href: `tel:${p.replace(/[^\d+]/g, "")}` })),
-    ...emails.map((e) => ({ Icon: Mail, label: "Email", value: e, href: `mailto:${e}` })),
+  const contactGroups = [
+    { Icon: MapPin, label: "Our Address", items: [{ text: settings.contact_address || MAP_ADDRESS, href: undefined }] },
+    { Icon: Phone, label: "Call Our Team", items: phones.map((p) => ({ text: p, href: `tel:${p.replace(/[^\d+]/g, "")}` })) },
+    { Icon: Mail, label: "Email Us", items: emails.map((e) => ({ text: e, href: `mailto:${e}` })) },
     ...(settings.whatsapp_number
-      ? [{ Icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: `https://wa.me/${settings.whatsapp_number}` }]
+      ? [{ Icon: WhatsAppIcon, label: "WhatsApp", items: [{ text: "Chat with us", href: `https://wa.me/${settings.whatsapp_number}` }] }]
       : []),
-  ].filter((c) => c.value);
+  ].filter((g) => g.items.length);
   const mapQuery = encodeURIComponent(MAP_ADDRESS);
 
   return (
@@ -39,41 +40,41 @@ export default async function ContactPage() {
               Contact Us
             </div>
             <h3 className="text-ink text-[26px] mb-4.5 font-bold font-serif">Let&apos;s Build Something Beautiful</h3>
-            <p className="text-muted mb-7 font-light">
-              Reach out for product enquiries, custom designs, or installation support.
+            <p className="text-muted font-light">
+              Reach out to discuss your fountain requirements, custom designs and installation projects.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {contactInfo.map(({ Icon, label, value, href }) => {
-                const cls = `group flex gap-4 items-start p-5 rounded-2xl border border-line bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)] hover:border-gold/50${
-                  label === "Address" ? " sm:col-span-2" : ""
-                }`;
-                const inner = (
-                  <>
-                    <div className="w-11 h-11 flex items-center justify-center rounded-xl bg-gradient-to-br from-gold to-gold-deep text-navy-deep shrink-0 shadow-[0_6px_16px_rgba(212,175,55,0.3)]">
-                      <Icon size={18} strokeWidth={1.75} />
-                    </div>
-                    <div className="min-w-0">
-                      <h5 className="text-ink text-xs font-semibold uppercase tracking-[2px]">{label}</h5>
-                      <p className="mt-1 text-sm text-muted break-words transition-colors group-hover:text-gold">{value}</p>
-                    </div>
-                  </>
-                );
-                return href ? (
-                  <a
-                    key={`${label}-${value}`}
-                    href={href}
-                    target={href.startsWith("http") ? "_blank" : undefined}
-                    rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className={cls}
-                  >
-                    {inner}
-                  </a>
-                ) : (
-                  <div key={`${label}-${value}`} className={cls}>
-                    {inner}
+            <div className="w-12 h-[3px] rounded-full bg-gold mt-3 mb-7" />
+            <div className="flex flex-col gap-4">
+              {contactGroups.map(({ Icon, label, items }) => (
+                <div
+                  key={label}
+                  className="flex gap-5 items-center p-5 rounded-2xl border border-line bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition-all hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)] hover:border-gold/50"
+                >
+                  <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-gold/15 text-gold-deep shrink-0">
+                    <Icon size={20} strokeWidth={1.75} />
                   </div>
-                );
-              })}
+                  <div className="min-w-0">
+                    <h5 className="text-navy-deep text-xs font-bold uppercase tracking-[1.5px] mb-1">{label}</h5>
+                    {items.map(({ text, href }) =>
+                      href ? (
+                        <a
+                          key={text}
+                          href={href}
+                          target={href.startsWith("http") ? "_blank" : undefined}
+                          rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                          className="block text-sm leading-7 text-muted break-words transition-colors hover:text-gold"
+                        >
+                          {text}
+                        </a>
+                      ) : (
+                        <p key={text} className="text-sm leading-7 text-muted break-words">
+                          {text}
+                        </p>
+                      )
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
           </Reveal>
           <Reveal variant="fade-right">

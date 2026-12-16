@@ -1,4 +1,5 @@
-import { CheckCircle2, Mail, MessageCircle, Phone, Trash2 } from "lucide-react";
+import { CheckCircle2, Mail, Phone, Trash2 } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import ConfirmButton from "@/components/admin/ConfirmButton";
 import { cardClass, dangerButton, smallButton, successBox } from "@/components/admin/styles";
 import { deleteMessage, setMessageRead } from "@/lib/admin/actions";
@@ -66,7 +67,7 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
                 <Phone size={15} /> Call {m.phone}
               </a>
               <a href={whatsapp(m.phone)} target="_blank" rel="noopener noreferrer" className={`${smallButton} border-emerald-200 text-emerald-700 hover:bg-emerald-50`}>
-                <MessageCircle size={15} /> WhatsApp
+                <WhatsAppIcon size={15} /> WhatsApp
               </a>
               <a href={`mailto:${m.email}`} className={smallButton}>
                 <Mail size={15} /> {m.email}

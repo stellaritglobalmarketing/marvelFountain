@@ -8,8 +8,10 @@ export default function ProductGallery({ name, thumbs }: { name: string; thumbs:
 
   return (
     <div>
-      <div className="w-full h-[460px] relative bg-sand max-md:h-[72svh]">
-        <Image src={active} alt={name} fill sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" priority />
+      <div className="w-full h-[520px] relative overflow-hidden bg-navy-deep max-md:h-[60svh]">
+        {/* Blurred copy fills the empty sides, so the real photo is never cropped */}
+        <Image src={active} alt="" aria-hidden fill sizes="10vw" className="object-cover scale-110 blur-2xl opacity-60" />
+        <Image src={active} alt={name} fill sizes="(max-width: 1024px) 100vw, 55vw" className="object-contain" priority />
       </div>
       <div className={`grid gap-2.5 mt-2.5 max-md:px-4 max-md:gap-2 ${thumbs.length > 8 ? "grid-cols-5 sm:grid-cols-6" : "grid-cols-4"}`}>
         {thumbs.map((t, i) => (

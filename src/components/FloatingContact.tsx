@@ -1,4 +1,5 @@
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 import { getSettings } from "@/lib/queries";
 
 // Always-visible WhatsApp + call buttons (bottom-right), like the old website had
@@ -19,7 +20,7 @@ export default async function FloatingContact() {
           aria-label="Chat on WhatsApp"
           className={`${button} bg-[#25D366]`}
         >
-          <MessageCircle size={26} />
+          <WhatsAppIcon size={28} />
         </a>
       )}
       {phone && (
