@@ -3,7 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView } from "framer-motion";
 
-export default function CountUp({ to, suffix = "", className = "" }: { to: number; suffix?: string; className?: string }) {
+export default function CountUp({
+  to,
+  suffix = "",
+  className = "",
+  grouping = true,
+}: {
+  to: number;
+  suffix?: string;
+  className?: string;
+  grouping?: boolean;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const [value, setValue] = useState(0);
@@ -20,7 +30,7 @@ export default function CountUp({ to, suffix = "", className = "" }: { to: numbe
 
   return (
     <span ref={ref} className={className}>
-      {value.toLocaleString("en-IN")}
+      {grouping ? value.toLocaleString("en-IN") : value}
       {suffix}
     </span>
   );

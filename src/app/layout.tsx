@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Figtree } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import "./globals.css";
 
-// Figtree: free, closest match to Fontana's Proxima Nova (which is a paid font)
-const figtree = Figtree({
-  variable: "--font-figtree",
+// Inter Tight: free, closest match to the Helvetica-style font on fontanafountains.com
+const interTight = Inter_Tight({
+  variable: "--font-main",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
   style: ["normal", "italic"],
@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="hi" className={figtree.variable}>
+    <html lang="hi" className={interTight.variable} data-scroll-behavior="smooth">
       <body className="font-sans antialiased">
         {children}
       </body>

@@ -8,6 +8,7 @@ import ProductCard from "@/components/ProductCard";
 import ProjectsSpotlight from "@/components/ProjectsSpotlight";
 import ClientsSection from "@/components/ClientsSection";
 import TestimonialSlider from "@/components/TestimonialSlider";
+import CountUp from "@/components/CountUp";
 import {
   getBlocks,
   getHeroSlides,
@@ -48,12 +49,12 @@ export default async function Home() {
       <HeroSlider slides={slides} />
 
       {/* Category tiles */}
-      <section className="grid grid-cols-2 lg:grid-cols-4">
-        {categories.map((c) => (
+      <section className="mx-auto mt-6 grid max-w-[1600px] grid-cols-2 gap-3 px-3 sm:gap-5 sm:px-5 md:mt-10 lg:grid-cols-4">
+        {categories.map((c, i) => (
+          <Reveal key={c.title} variant="zoom-in" delay={(i % 4) * 0.1}>
           <Link
-            key={c.title}
             href={c.href}
-            className="group relative block h-[50vw] overflow-hidden bg-navy-deep lg:h-[25vw]"
+            className="group relative block h-[46vw] overflow-hidden rounded-2xl bg-navy-deep shadow-[0_10px_30px_-12px_rgba(15,42,64,0.35)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.33,1,.68,1)] hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-18px_rgba(15,42,64,0.5)] lg:h-[22vw]"
           >
             <Image
               src={c.image}
@@ -67,27 +68,28 @@ export default async function Home() {
               {c.title}
             </span>
           </Link>
+          </Reveal>
         ))}
+        <Reveal variant="zoom-in" delay={(categories.length % 4) * 0.1}>
         <Link
           href="/products"
-          className="group relative flex h-[50vw] bg-sand transition-colors duration-300 hover:bg-gold lg:h-[25vw]"
+          className="group relative flex h-[46vw] rounded-2xl border border-line bg-sand transition-[background-color,transform] duration-300 hover:-translate-y-1.5 hover:bg-gold lg:h-[22vw]"
         >
           <span className="p-7 text-[20px] font-medium tracking-[-0.02em] text-ink lg:text-[26px] lg:font-semibold transition-colors group-hover:text-navy-deep max-md:p-5">
             All Products +
           </span>
         </Link>
+        </Reveal>
       </section>
 
       {/* Intro */}
-      <section className="bg-navy-deep px-7 py-28 max-md:px-4 max-md:py-24">
+      <section className="bg-paper px-7 py-28 max-md:px-4 max-md:py-24">
         <div className="mx-auto max-w-[860px]">
           <Reveal>
-            <ul className="mb-10 flex flex-wrap gap-x-9 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.4px] text-muted">
-              <li className="text-gold">Marvel Fountains</li>
-              {stats.map((s) => (
-                <li key={s.title}>{s.title}</li>
-              ))}
-            </ul>
+            <h1 className="mb-8 font-serif text-[clamp(40px,6vw,72px)] font-bold leading-[1.02] max-md:text-[60px] max-md:leading-[1] tracking-[-0.035em] text-ink">
+              Marvel{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-cyan">Fountains</span>
+            </h1>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mb-6 text-[19px] leading-[1.5] font-light text-muted md:text-[22px] max-md:mb-16 max-md:text-[25px] max-md:leading-[1.25] max-md:font-normal max-md:tracking-[-0.02em]">
@@ -99,16 +101,41 @@ export default async function Home() {
                 .
               </strong>{" "}
               Founded in 1998, we build all types of static, programmable, architectural, floating, sequential and
-              musical fountains — always looking for new creative &amp; innovative solutions for our customers.
+              musical fountains â€” always looking for new creative &amp; innovative solutions for our customers.
             </p>
           </Reveal>
           <Reveal delay={0.2}>
             <p className="text-[19px] leading-[1.5] font-light text-muted md:text-[22px] max-md:text-[25px] max-md:leading-[1.25] max-md:font-normal max-md:tracking-[-0.02em]">
-              We undertake turnkey jobs — survey, design, supply and installation of all types of fountains, water
-              games and musical dancing fountains, to your requirements or our own designs — along with servicing
+              We undertake turnkey jobs â€” survey, design, supply and installation of all types of fountains, water
+              games and musical dancing fountains, to your requirements or our own designs â€” along with servicing
               &amp; maintenance contracts.
             </p>
           </Reveal>
+          {/* Stats like "Since 1998" / "1200+ Projects" â€” the number counts up, the words become the label */}
+          <div className="mt-14 grid grid-cols-3 gap-6 border-t border-line pt-10 max-md:gap-3">
+            {stats.map((s, i) => {
+              const m = s.title.match(/^(.*?)(\d+)(\S*)\s*(.*)$/);
+              if (!m) return null;
+              const [, before, num, suffix, after] = m;
+              const to = parseInt(num, 10);
+              return (
+                <Reveal key={s.title} delay={0.1 + i * 0.1} className="text-center">
+                  {before.trim() && (
+                    <div className="mb-2 text-[11px] font-semibold uppercase tracking-[2px] text-muted">{before.trim()}</div>
+                  )}
+                  <CountUp
+                    to={to}
+                    suffix={suffix}
+                    grouping={to < 1900 || to > 2100}
+                    className="block font-serif text-[clamp(34px,5vw,60px)] font-bold leading-none text-transparent bg-clip-text bg-gradient-to-r from-gold to-cyan"
+                  />
+                  {after && (
+                    <div className="mt-2 text-[11px] font-semibold uppercase tracking-[2px] text-muted">{after}</div>
+                  )}
+                </Reveal>
+              );
+            })}
+          </div>
           <div className="mt-14 grid gap-8 border-t border-line pt-10 sm:grid-cols-2">
             {missionVision.map((m, i) => (
               <Reveal key={m.title} delay={0.1 + i * 0.1}>
@@ -151,7 +178,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Testimonials — hidden until there are reviews */}
+      {/* Testimonials â€” hidden until there are reviews */}
       {testimonials.length > 0 && (
         <section className="bg-sand py-24">
           <SectionHeading strong="Client" rest="Stories" />
@@ -168,7 +195,7 @@ export default async function Home() {
       )}
 
       {/* Contact band */}
-      <section className="bg-navy-deep px-7 py-32 max-md:px-4 max-md:py-24">
+      <section className="bg-navy-light px-7 py-32 max-md:px-4 max-md:py-24">
         <div className="mx-auto max-w-[1240px]">
           <h3 className="text-[36px] font-normal leading-[1.15] tracking-[-0.013em] text-muted md:text-[56px] max-md:text-[40px] max-md:leading-[1.08] max-md:tracking-[-0.03em]">
             Want to{" "}

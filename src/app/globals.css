@@ -1,18 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #f5f7fa;
-  --muted: #8fb8cc;
-  --line: rgba(63, 197, 240, 0.18);
-  --paper: #122841;
-  --sand: #0c1e2e;
+  /* Light theme. navy / navy-deep stay dark: they are used for photo
+     overlays, the lightbox and text on gold/cyan buttons. */
+  --ink: #0f2a40;
+  --muted: #4f6b80;
+  --line: rgba(15, 42, 64, 0.12);
+  --paper: #ffffff;
+  --sand: #f3f7fa;
   --navy: #0f2a40;
   --navy-deep: #08131f;
-  --navy-light: #0c1e2e;
+  --navy-light: #e9f2f8;
   --gold: #f0c24b;
   --gold-deep: #d4a83c;
   --gold-soft: #f5d685;
-  --cyan: #3fc5f0;
+  --cyan: #1aa6dc;
   --cyan-deep: #1e88c7;
   --cyan-soft: #8fb8cc;
 }
@@ -32,8 +34,8 @@
   --color-cyan: var(--cyan);
   --color-cyan-deep: var(--cyan-deep);
   --color-cyan-soft: var(--cyan-soft);
-  --font-serif: var(--font-figtree);
-  --font-sans: var(--font-figtree);
+  --font-serif: var(--font-main);
+  --font-sans: var(--font-main);
 }
 
 * {

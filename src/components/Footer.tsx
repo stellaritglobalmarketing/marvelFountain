@@ -41,7 +41,7 @@ export default async function Footer() {
       <div className="max-w-[1240px] mx-auto grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr] gap-11 pb-9 border-b border-line">
         <div>
           <div className="mb-3.5 inline-block bg-white rounded-lg p-2 shadow-[0_2px_10px_rgba(13,21,38,0.06)]">
-            <Image src="/logo.png" alt="Marvel Fountains logo" height={52} width={120} className="h-[52px] w-auto" />
+            <Image src="/logo.png" alt="Marvel Fountains logo" height={73} width={249} className="w-auto" style={{ height: "52px", width: "auto" }} />
           </div>
           <p className="text-[16px] font-medium">{settings.footer_tagline}</p>
           <div className="mt-4 space-y-1.5 text-[14px]">

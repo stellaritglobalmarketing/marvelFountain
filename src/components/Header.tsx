@@ -25,7 +25,8 @@ export default async function Header({ solid = false, title }: { solid?: boolean
         recommended: productsRec,
         buttons: productsBtns,
         columns: categories
-        .filter((c) => c.collections.length > 0)
+        // Outdoor / Indoor are kept on the Products page but hidden from the menu.
+        .filter((c) => c.collections.length > 0 && !["outdoor", "indoor"].includes(c.slug))
         .map((c) => ({
             title: c.name,
             viewAll: `/products#${c.slug}`,

@@ -61,13 +61,14 @@ export default function HeaderClient({
   };
 
   const isSolidState = solid || scrolled || mega !== null;
+  const mobileButtons = (navItems.find((n) => n.mega?.buttons.length)?.mega?.buttons ?? []).slice(0, 2);
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <>
     {title && (
       <div
-        className={`md:hidden fixed inset-x-0 top-0 z-[99] flex h-14 items-center border-b border-line bg-navy-deep/95 px-4 backdrop-blur-md transition-transform duration-300 ${
+        className={`md:hidden fixed inset-x-0 top-0 z-[99] flex h-14 items-center border-b border-line bg-paper/95 px-4 backdrop-blur-md transition-transform duration-300 ${
           tucked ? "translate-y-0" : "-translate-y-full"
         }`}
       >
@@ -80,10 +81,10 @@ export default function HeaderClient({
       </div>
     )}
     <header
-      className={`fixed top-0 left-0 right-0 z-[100] border-b transition-all duration-300 max-md:absolute max-md:border-line max-md:bg-navy-deep max-md:shadow-none max-md:backdrop-filter-none ${
+      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 max-md:border-b max-md:border-line max-md:bg-paper max-md:shadow-none max-md:backdrop-filter-none ${
         isSolidState
-          ? "bg-navy-deep/95 border-line shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur-md"
-          : "bg-gradient-to-b from-navy-deep/60 to-transparent border-transparent"
+          ? "bg-paper/95 border-b border-line shadow-[0_8px_30px_rgba(15,42,64,0.08)] backdrop-blur-md"
+          : "bg-gradient-to-b from-navy-deep/60 to-transparent"
       }`}
     >
       <div
@@ -92,23 +93,21 @@ export default function HeaderClient({
         }`}
       >
         <Link href="/" className="flex shrink-0 items-center" onClick={closeAll}>
-          <span className="flex items-center rounded-lg bg-white px-3 py-1.5 shadow-[0_4px_16px_rgba(212,175,55,0.15)]">
-            <Image
-              src="/logo.png"
-              alt="Marvel Fountains logo"
-              height={73}
-              width={249}
-              className="w-auto"
-              style={{ height: "38px" }}
-              priority
-            />
-          </span>
+          <Image
+            src="/logo-header.png"
+            alt="Marvel Fountains logo"
+            height={73}
+            width={249}
+            className="w-auto"
+            style={{ height: "50px" }}
+            priority
+          />
         </Link>
 
         <nav>
           {/* Mobile: the menu drops down inside the page and scrolls with it (no scroll lock) */}
           <ul
-            className={`flex gap-8 lg:gap-9 max-md:absolute max-md:inset-x-0 max-md:top-full max-md:min-h-[calc(100svh-5rem)] max-md:flex-col max-md:justify-start max-md:gap-0 max-md:border-b max-md:border-line max-md:bg-navy-deep max-md:px-4 max-md:pt-4 max-md:pb-12 max-md:transition-[opacity,visibility,translate] max-md:duration-300 ${
+            className={`flex gap-8 lg:gap-9 max-md:absolute max-md:inset-x-0 max-md:top-full max-md:h-[calc(100svh-5rem)] max-md:overflow-y-auto max-md:overscroll-contain max-md:flex-col max-md:justify-start max-md:gap-0 max-md:border-b max-md:border-line max-md:bg-paper max-md:px-4 max-md:pt-4 max-md:pb-12 max-md:transition-[opacity,visibility,translate] max-md:duration-300 ${
               open ? "max-md:visible max-md:translate-y-0 max-md:opacity-100" : "max-md:invisible max-md:-translate-y-3 max-md:opacity-0"
             }`}
           >
@@ -189,7 +188,7 @@ export default function HeaderClient({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
                         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                        className="max-md:hidden absolute left-0 right-0 top-full border-t border-line bg-navy-deep/[0.98] shadow-[0_30px_60px_rgba(0,0,0,0.45)] backdrop-blur-md"
+                        className="max-md:hidden absolute left-0 right-0 top-full border-t border-line bg-paper/[0.98] shadow-[0_30px_60px_rgba(15,42,64,0.12)] backdrop-blur-md"
                       >
                         <MegaPanel menu={item.mega} onNavigate={closeAll} />
                       </motion.div>
@@ -198,19 +197,38 @@ export default function HeaderClient({
                 )}
               </li>
             ))}
+            {/* Mobile: the mega-menu call-to-action buttons (Design Assistance / Get a Quote) */}
+            {mobileButtons.length > 0 && (
+              <li className="md:hidden flex flex-col gap-3 pt-8">
+                {mobileButtons.map((b, i) => (
+                  <Link
+                    key={`${b.label}-${i}`}
+                    href={b.href}
+                    onClick={closeAll}
+                    className={
+                      i === 0
+                        ? "rounded-md bg-gold px-5 py-4 text-center text-[16px] font-semibold text-navy-deep transition-colors hover:bg-gold-soft"
+                        : "rounded-md border border-line px-5 py-4 text-center text-[16px] text-ink transition-colors hover:border-cyan hover:text-cyan"
+                    }
+                  >
+                    {b.label}
+                  </Link>
+                ))}
+              </li>
+            )}
           </ul>
         </nav>
 
         <Link
           href="/contact"
           onClick={closeAll}
-          className="hidden lg:inline-flex items-center rounded-full bg-cyan px-6 py-2.5 font-semibold text-xs tracking-widest uppercase text-navy-deep whitespace-nowrap shadow-[0_6px_18px_rgba(63,197,240,0.35)] transition-all hover:shadow-[0_8px_24px_rgba(63,197,240,0.5)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-[0_2px_8px_rgba(63,197,240,0.4)]"
+          className="hidden lg:inline-flex items-center rounded-full bg-cyan px-6 py-2.5 font-semibold text-xs tracking-widest uppercase text-white whitespace-nowrap shadow-[0_6px_18px_rgba(63,197,240,0.35)] transition-all hover:shadow-[0_8px_24px_rgba(63,197,240,0.5)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-[0_2px_8px_rgba(63,197,240,0.4)]"
         >
           Get Quote
         </Link>
 
         <button
-          className="hidden max-md:flex h-11 w-11 -mr-1.5 items-center justify-center cursor-pointer z-10 text-white"
+          className="hidden max-md:flex h-11 w-11 -mr-1.5 items-center justify-center cursor-pointer z-10 text-ink"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
           aria-expanded={open}
@@ -236,11 +254,16 @@ export default function HeaderClient({
   );
 }
 
+// A column with many links is laid out in 3 sub-columns, spanning 3 grid tracks.
+const LONG_COLUMN = 6;
+const spanOf = (col: MegaMenu["columns"][number]) => (col.links.length > LONG_COLUMN ? 3 : 1);
+
 function MegaPanel({ menu, onNavigate }: { menu: MegaMenu; onNavigate: () => void }) {
+  const tracks = 1 + menu.columns.reduce((n, c) => n + spanOf(c), 0);
   return (
     <div
       className="mx-auto grid max-w-[1240px] gap-10 px-7 py-12"
-      style={{ gridTemplateColumns: `repeat(${Math.max(menu.columns.length + 1, 4)}, minmax(0, 1fr))` }}
+      style={{ gridTemplateColumns: `repeat(${Math.max(tracks, 4)}, minmax(0, 1fr))` }}
     >
       <div className="flex flex-col">
         <div className="mb-4 text-[15px] font-light text-muted/60">Recommended:</div>
@@ -278,9 +301,10 @@ function MegaPanel({ menu, onNavigate }: { menu: MegaMenu; onNavigate: () => voi
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.05 + ci * 0.06, ease: [0.16, 1, 0.3, 1] }}
+          style={{ gridColumn: `span ${spanOf(col)}` }}
         >
           <div className="mb-5 text-[20px] font-medium text-ink">{col.title}</div>
-          <ul className="flex flex-col gap-3">
+          <ul className={spanOf(col) > 1 ? "grid grid-cols-3 gap-x-10 gap-y-3" : "flex flex-col gap-3"}>
             {col.links.map((l, i) => (
               <li key={`${l.label}-${i}`}>
                 <Link

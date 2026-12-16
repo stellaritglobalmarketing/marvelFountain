@@ -17,7 +17,7 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   }, [index, slides.length]);
 
   return (
-    <section className="relative h-screen min-h-[600px] overflow-hidden bg-navy-deep max-md:mt-20 max-md:h-[calc(100svh-5rem)] max-md:min-h-[520px]">
+    <section className="relative h-screen min-h-[600px] overflow-hidden bg-navy-deep max-md:mt-20 max-md:h-[60svh] max-md:min-h-[400px]">
       {slides.map((s, i) => {
         const active = i === index;
         return (

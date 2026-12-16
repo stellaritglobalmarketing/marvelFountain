@@ -34,12 +34,12 @@ export default async function ProductsPage() {
         <Reveal className="mx-auto max-w-[1240px]">
           <h3 className="max-w-[980px] text-[clamp(24px,3.2vw,38px)] font-bold font-serif leading-[1.35] text-ink max-md:text-[34px] max-md:font-normal max-md:leading-[1.2] max-md:tracking-[-0.025em]">
             We manufacture{" "}
-            <a href="#outdoor" className={underlined}>
-              outdoor fountains
+            <a href="#range" className={underlined}>
+              musical, floating &amp; laminar fountains
             </a>
-            , elegant{" "}
-            <a href="#indoor" className={underlined}>
-              indoor water features
+            , spectacular{" "}
+            <a href="#range" className={underlined}>
+              laser &amp; mist shows
             </a>{" "}
             and complete{" "}
             <a href="#custom" className={underlined}>

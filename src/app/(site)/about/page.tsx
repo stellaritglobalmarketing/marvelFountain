@@ -76,7 +76,7 @@ export default async function AboutPage() {
           <h2 className="text-[clamp(22px,2.8vw,32px)] font-light font-serif leading-[1.5] text-muted max-md:text-[25px] max-md:font-normal max-md:leading-[1.25] max-md:tracking-[-0.02em]">
             <strong className="font-bold text-ink max-md:font-normal">It&apos;s not just what we do; it&apos;s who we are.</strong> Marvel
             Fountains has been transforming homes, hotels, offices and gardens with beautifully engineered water
-            features — designed, manufactured, delivered and installed end-to-end by one dedicated team.
+            features â€” designed, manufactured, delivered and installed end-to-end by one dedicated team.
           </h2>
         </Reveal>
       </section>
@@ -141,7 +141,7 @@ export default async function AboutPage() {
                 />
               </div>
               <p className="mt-4 text-[13px] text-muted">
-                <strong className="text-ink">Our work in action</strong> — see more in our{" "}
+                <strong className="text-ink">Our work in action</strong> â€” see more in our{" "}
                 <Link href="/gallery" className="text-gold hover:text-cyan transition-colors">
                   gallery
                 </Link>
@@ -169,7 +169,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Process timeline */}
-      <section className="bg-navy-deep px-7 max-md:px-4 py-28 max-md:py-20">
+      <section className="bg-navy-light px-7 max-md:px-4 py-28 max-md:py-20">
         <div className="mx-auto max-w-[1240px]">
           <Reveal className="mb-16 max-w-[640px]">
             <div className="flex items-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
@@ -187,7 +187,7 @@ export default async function AboutPage() {
             </Reveal>
             {process.map((p, i) => (
               <Reveal key={p.value} delay={0.2 + i * 0.15} className="group relative max-md:flex max-md:gap-5">
-                <div className="relative z-[1] mb-6 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-navy-deep font-serif text-lg font-bold text-gold transition-all duration-300 group-hover:bg-gold group-hover:text-navy-deep group-hover:scale-110">
+                <div className="relative z-[1] mb-6 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-paper font-serif text-lg font-bold text-gold transition-all duration-300 group-hover:bg-gold group-hover:text-navy-deep group-hover:scale-110">
                   {p.value}
                 </div>
                 <div>

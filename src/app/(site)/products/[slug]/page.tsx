@@ -66,21 +66,21 @@ export default async function ProductDetailPage({
                 {product.badge}
               </div>
             )}
-            <h1 className="text-[clamp(28px,3.6vw,40px)] font-bold text-ink mb-4 font-serif max-md:mb-6 max-md:text-center max-md:text-[46px] max-md:leading-[1.02] max-md:tracking-[-0.035em]">{product.name}</h1>
+            <h1 className="text-[clamp(28px,3.6vw,40px)] font-bold text-ink mb-4 font-serif max-md:mb-6 max-md:text-center max-md:text-[60px] max-md:leading-[1] max-md:tracking-[-0.035em]">{product.name}</h1>
             <div className="flex items-baseline gap-3.5 mb-6 max-md:justify-center">
-              <span className="font-serif text-[30px] font-bold text-gold-deep max-md:text-[22px] max-md:font-semibold">{product.price}</span>
+              <span className="font-serif text-[30px] font-bold text-gold-deep max-md:text-[26px] max-md:font-semibold">{product.price}</span>
             </div>
             <p className="text-muted font-light mb-7.5 whitespace-pre-line max-md:hidden">{product.desc}</p>
 
             {/* Mobile: Fontana-style statements */}
             <div className="md:hidden">
               {product.shortDesc && (
-                <p className="py-12 text-center text-[32px] leading-[1.2] tracking-[-0.025em] text-muted/70">
+                <p className="pt-6 pb-10 text-center text-[32px] leading-[1.2] tracking-[-0.025em] text-muted/60">
                   {product.shortDesc}
                 </p>
               )}
               {paragraphs.map((p, i) => (
-                <p key={i} className="whitespace-pre-line py-8 text-[25px] leading-[1.25] tracking-[-0.02em] text-ink">
+                <p key={i} className="whitespace-pre-line px-2 py-4 text-center text-[16px] leading-[1.55] font-light text-ink/80">
                   {p}
                 </p>
               ))}
