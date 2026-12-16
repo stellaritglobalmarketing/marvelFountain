@@ -41,7 +41,7 @@ export default async function Home() {
     getTestimonials(true),
     getSettings(),
   ]);
-  const phone = settings.contact_phone ?? "";
+  const phones = [settings.contact_phone, settings.contact_phone_2].filter(Boolean) as string[];
 
   return (
     <>
@@ -100,18 +100,18 @@ export default async function Home() {
                 </span>
                 .
               </strong>{" "}
-              Founded in 1998, we build all types of static, programmable, architectural, floating, sequential and
-              musical fountains â€” always looking for new creative &amp; innovative solutions for our customers.
+              Founded in 1998, we build all types of programmable, architectural, floating, sequential and
+              musical fountains — always looking for new creative &amp; innovative solutions for our customers.
             </p>
           </Reveal>
           <Reveal delay={0.2}>
             <p className="text-[19px] leading-[1.5] font-light text-muted md:text-[22px] max-md:text-[25px] max-md:leading-[1.25] max-md:font-normal max-md:tracking-[-0.02em]">
-              We undertake turnkey jobs â€” survey, design, supply and installation of all types of fountains, water
-              games and musical dancing fountains, to your requirements or our own designs â€” along with servicing
+              We undertake turnkey jobs — survey, design, supply and installation of all types of fountains, water
+              games and musical dancing fountains, to your requirements or our own designs — along with servicing
               &amp; maintenance contracts.
             </p>
           </Reveal>
-          {/* Stats like "Since 1998" / "1200+ Projects" â€” the number counts up, the words become the label */}
+          {/* Stats like "Since 1998" / "1200+ Projects" — the number counts up, the words become the label */}
           <div className="mt-14 grid grid-cols-3 gap-6 border-t border-line pt-10 max-md:gap-3">
             {stats.map((s, i) => {
               const m = s.title.match(/^(.*?)(\d+)(\S*)\s*(.*)$/);
@@ -178,7 +178,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Testimonials â€” hidden until there are reviews */}
+      {/* Testimonials — hidden until there are reviews */}
       {testimonials.length > 0 && (
         <section className="bg-sand py-24">
           <SectionHeading strong="Client" rest="Stories" />
@@ -214,11 +214,13 @@ export default async function Home() {
                 Get in touch
               </Link>
             </li>
-            <li>
-              <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="arrow-link text-ink transition-colors hover:text-gold">
-                {phone}
-              </a>
-            </li>
+            {phones.map((p) => (
+              <li key={p}>
+                <a href={`tel:${p.replace(/[^\d+]/g, "")}`} className="arrow-link text-ink transition-colors hover:text-gold">
+                  {p}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </section>

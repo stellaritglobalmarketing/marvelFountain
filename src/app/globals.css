@@ -168,14 +168,10 @@ nav a.nav-link:hover::after {
   }
 }
 .animate-marquee {
-  animation: marquee 45s linear infinite;
-}
-.animate-marquee-reverse {
-  animation: marquee 45s linear infinite reverse;
+  animation: marquee 90s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-marquee-reverse {
+  .animate-marquee {
     animation: none;
   }
 }

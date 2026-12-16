@@ -76,7 +76,7 @@ export default async function AboutPage() {
           <h2 className="text-[clamp(22px,2.8vw,32px)] font-light font-serif leading-[1.5] text-muted max-md:text-[25px] max-md:font-normal max-md:leading-[1.25] max-md:tracking-[-0.02em]">
             <strong className="font-bold text-ink max-md:font-normal">It&apos;s not just what we do; it&apos;s who we are.</strong> Marvel
             Fountains has been transforming homes, hotels, offices and gardens with beautifully engineered water
-            features â€” designed, manufactured, delivered and installed end-to-end by one dedicated team.
+            features — designed, manufactured, delivered and installed end-to-end by one dedicated team.
           </h2>
         </Reveal>
       </section>
@@ -141,7 +141,7 @@ export default async function AboutPage() {
                 />
               </div>
               <p className="mt-4 text-[13px] text-muted">
-                <strong className="text-ink">Our work in action</strong> â€” see more in our{" "}
+                <strong className="text-ink">Our work in action</strong> — see more in our{" "}
                 <Link href="/gallery" className="text-gold hover:text-cyan transition-colors">
                   gallery
                 </Link>
@@ -156,7 +156,7 @@ export default async function AboutPage() {
               <div className="relative mx-auto aspect-[4/5] max-w-[440px] overflow-hidden rounded-2xl">
                 <Image
                   src={settings.about_image ?? ""}
-                  alt="Elegant tiered garden fountain"
+                  alt="Marvel Fountains at work"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-[1600ms] hover:scale-[1.05]"

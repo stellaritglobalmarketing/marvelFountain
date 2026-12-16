@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
@@ -35,7 +36,7 @@ export default async function ProductDetailPage({
   if (!product) notFound();
 
   const related = await getRelatedProducts(slug, 3);
-  // Mobile: the short description is a big grey lead-in, the full description follows as statements
+  // Mobile: the description is shown as separate statements
   const paragraphs = product.desc.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
   return (
@@ -66,19 +67,11 @@ export default async function ProductDetailPage({
                 {product.badge}
               </div>
             )}
-            <h1 className="text-[clamp(28px,3.6vw,40px)] font-bold text-ink mb-4 font-serif max-md:mb-6 max-md:text-center max-md:text-[60px] max-md:leading-[1] max-md:tracking-[-0.035em]">{product.name}</h1>
-            <div className="flex items-baseline gap-3.5 mb-6 max-md:justify-center">
-              <span className="font-serif text-[30px] font-bold text-gold-deep max-md:text-[26px] max-md:font-semibold">{product.price}</span>
-            </div>
+            <h1 className="text-[clamp(28px,3.6vw,40px)] font-bold text-ink mb-4 font-serif max-md:mb-6 max-md:text-center max-md:text-[46px] max-md:leading-[1.02] max-md:tracking-[-0.035em]">{product.name}</h1>
             <p className="text-muted font-light mb-7.5 whitespace-pre-line max-md:hidden">{product.desc}</p>
 
             {/* Mobile: Fontana-style statements */}
             <div className="md:hidden">
-              {product.shortDesc && (
-                <p className="pt-6 pb-10 text-center text-[32px] leading-[1.2] tracking-[-0.025em] text-muted/60">
-                  {product.shortDesc}
-                </p>
-              )}
               {paragraphs.map((p, i) => (
                 <p key={i} className="whitespace-pre-line px-2 py-4 text-center text-[16px] leading-[1.55] font-light text-ink/80">
                   {p}
@@ -126,6 +119,73 @@ export default async function ProductDetailPage({
           </Reveal>
         </div>
       </section>
+
+      {/* Musical dancing fountains highlight — client text from PHOTO & DETAILS.pdf */}
+      {slug === "dancing-fountains" && (
+        <section className="px-7 pb-20 max-md:px-4">
+          <Reveal className="mx-auto max-w-[1240px] rounded-2xl border border-gold/30 bg-navy-deep px-8 py-12 text-center max-md:px-5 max-md:py-10">
+            <h2 className="font-serif text-[clamp(28px,4vw,44px)] font-bold leading-tight text-ink">
+              Extreme Musical Fountains &amp;{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-cyan italic">Laser Shows</span>
+            </h2>
+            <p className="mt-4 text-[17px] font-light text-muted">
+              Exemplary crowd pleaser — a spectacular addition to any venue.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              {[
+                { label: "Floating Musical Fountains", href: "/products/floating-musical-fountains" },
+                { label: "DMX Controllable Musical Fountains", href: "/products/dmx-musical-fountains" },
+                { label: "Laser Shows", href: "/products/laser-shows" },
+                { label: "Rental Shows", href: "/contact" },
+              ].map((t) => (
+                <Link
+                  key={t.label}
+                  href={t.href}
+                  className="rounded-full border border-cyan/50 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-cyan transition-colors hover:bg-cyan/10"
+                >
+                  {t.label}
+                </Link>
+              ))}
+            </div>
+          </Reveal>
+        </section>
+      )}
+
+      {/* Control panel process — client photos from Details.pdf */}
+      {slug === "musical-fountains" && (
+        <section className="bg-sand px-7 py-20 max-md:px-4 max-md:py-16 mb-20">
+          <div className="max-w-[1240px] mx-auto">
+            <Reveal className="mb-10 max-w-[720px]">
+              <div className="flex items-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
+                Our Process
+              </div>
+              <h2 className="text-[clamp(26px,3.6vw,38px)] font-bold text-ink font-serif max-md:text-[36px] max-md:leading-[1.05]">
+                Musical fountain control panel with fully automation system
+              </h2>
+              <p className="mt-4 text-muted font-light">
+                DMX controllable panels · Programmable fountain control panels · VFD drives / sensor-based control panels
+              </p>
+            </Reveal>
+            <div className="grid max-w-[860px] gap-5 grid-cols-3 max-sm:grid-cols-1 max-sm:max-w-[360px]">
+              {[
+                { src: "/media/client/control-panel.jpg", title: "Control panel with full automation" },
+                { src: "/media/client/panel-testing.jpg", title: "On-site testing of control panels by our technician" },
+                { src: "/media/client/control-room.jpg", title: "Show programming and control room" },
+              ].map((s, i) => (
+                <Reveal key={s.src} delay={i * 0.1} className="overflow-hidden rounded-2xl border border-line bg-paper">
+                  <div className="relative aspect-[4/3] bg-navy-deep">
+                    <Image src={s.src} alt={s.title} fill sizes="(max-width: 640px) 360px, 290px" className="object-cover" />
+                  </div>
+                  <div className="flex items-start gap-2.5 p-3.5">
+                    <span className="font-serif text-lg font-bold text-gold">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-[13px] leading-snug text-ink">{s.title}</span>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <Reveal className="max-w-[1240px] mx-auto mb-7.5 px-7 max-md:mb-10 max-md:px-4">
         <div className="flex items-center gap-3.5 mb-2.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
