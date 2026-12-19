@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Phone } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
@@ -195,33 +196,47 @@ export default async function Home() {
       )}
 
       {/* Contact band */}
-      <section className="bg-navy-light px-7 py-32 max-md:px-4 max-md:py-24">
-        <div className="mx-auto max-w-[1240px]">
-          <h3 className="text-[36px] font-normal leading-[1.15] tracking-[-0.013em] text-muted md:text-[56px] max-md:text-[40px] max-md:leading-[1.08] max-md:tracking-[-0.03em]">
-            Want to{" "}
+      <section className="bg-navy-light px-7 py-24 max-md:px-4 max-md:py-16">
+        <div className="mx-auto grid max-w-[1240px] items-center gap-14 max-lg:gap-10 lg:grid-cols-[1fr_1.1fr]">
+          <Reveal>
+            <h3 className="text-[40px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink md:text-[54px]">
+              Want to <span className="italic text-cyan-deep">create</span> something beautiful?
+            </h3>
+            <p className="mt-5 max-w-[460px] text-[17px] leading-relaxed text-muted">
+              Tell us about your space. We design, build and install the fountain to suit it.
+            </p>
             <Link
               href="/contact"
-              className="relative inline-block italic text-gold after:absolute after:left-0 after:-bottom-0.5 after:h-1 after:w-full after:bg-cyan after:transition-[width] after:duration-500 hover:after:w-0"
+              className="mt-8 inline-block rounded-full bg-gold px-9 py-4 text-[15px] font-semibold text-navy-deep transition-colors hover:bg-gold-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-deep"
             >
-              create
+              Get in touch
             </Link>
-            <br />
-            <span className="text-ink">something beautiful?</span>
-          </h3>
-          <ul className="mt-12 flex flex-wrap gap-x-[60px] gap-y-4 text-[18px] font-medium">
-            <li>
-              <Link href="/contact" className="arrow-link text-ink transition-colors hover:text-gold">
-                Get in touch
-              </Link>
-            </li>
-            {phones.map((p) => (
-              <li key={p}>
-                <a href={`tel:${p.replace(/[^\d+]/g, "")}`} className="arrow-link text-ink transition-colors hover:text-gold">
-                  {p}
-                </a>
-              </li>
-            ))}
-          </ul>
+            {phones.length > 0 && (
+              <ul className="mt-9 flex flex-wrap gap-x-9 gap-y-4 border-t border-line pt-7">
+                {phones.map((p) => (
+                  <li key={p}>
+                    <a
+                      href={`tel:${p.replace(/[^\d+]/g, "")}`}
+                      className="inline-flex items-center gap-2.5 whitespace-nowrap text-[18px] font-medium text-ink transition-colors hover:text-cyan-deep"
+                    >
+                      <Phone size={18} strokeWidth={1.75} className="text-cyan-deep" aria-hidden />
+                      {p}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Reveal>
+          <Reveal variant="zoom-in">
+            <Image
+              src="/media/products/musical-dancing-fountain-2.jpg"
+              alt="Musical dancing fountain lit in blue at night"
+              width={1430}
+              height={806}
+              sizes="(max-width: 1024px) 100vw, 640px"
+              className="h-auto w-full rounded-3xl"
+            />
+          </Reveal>
         </div>
       </section>
 
