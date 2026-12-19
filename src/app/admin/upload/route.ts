@@ -1,8 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { getAdminId } from "@/lib/auth";
-import { MAX_UPLOAD_BYTES, UPLOAD_DIR, UPLOAD_TYPES } from "@/lib/uploads";
+import { MAX_UPLOAD_BYTES, saveUpload, UPLOAD_TYPES } from "@/lib/uploads";
 
 export async function POST(request: Request) {
   if (!(await getAdminId())) return Response.json({ error: "Not signed in" }, { status: 401 });
@@ -12,10 +10,15 @@ export async function POST(request: Request) {
 
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
   if (!UPLOAD_TYPES[ext]) return Response.json({ error: "Use a JPG, PNG, WEBP, GIF or MP4 file" }, { status: 400 });
+  if (file.size === 0) return Response.json({ error: "This file is empty" }, { status: 400 });
   if (file.size > MAX_UPLOAD_BYTES) return Response.json({ error: "File is larger than 25 MB" }, { status: 400 });
 
   const name = `${randomUUID()}.${ext}`;
-  await mkdir(UPLOAD_DIR, { recursive: true });
-  await writeFile(path.join(UPLOAD_DIR, name), Buffer.from(await file.arrayBuffer()));
+  try {
+    await saveUpload(name, Buffer.from(await file.arrayBuffer()));
+  } catch (e) {
+    console.error("upload failed", e);
+    return Response.json({ error: "Sorry, the file could not be saved. Please try again." }, { status: 500 });
+  }
   return Response.json({ url: `/uploads/${name}` });
 }

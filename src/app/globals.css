@@ -175,3 +175,11 @@ nav a.nav-link:hover::after {
     animation: none;
   }
 }
+
+/* Home slider photos: only the outer edges soften into the dark background */
+.hero-photo {
+  mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 5%, #000 91%, transparent);
+  mask-composite: intersect;
+}
