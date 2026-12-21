@@ -1,6 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
+import InstagramIcon from "@/components/InstagramIcon";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { getMenu, getSettings, type NavLink } from "@/lib/queries";
+
+// Social links come from the admin menu, so the icon is picked from the label or URL.
+function SocialIcon({ link }: { link: NavLink }) {
+  const key = `${link.label} ${link.href}`.toLowerCase();
+  if (key.includes("instagram")) return <InstagramIcon size={20} className="shrink-0 text-[#E4405F]" />;
+  if (key.includes("whatsapp") || key.includes("wa.me")) return <WhatsAppIcon size={20} className="shrink-0 text-[#25D366]" />;
+  return null;
+}
 
 function LinkColumn({ title, links, external }: { title: string; links: NavLink[]; external?: boolean }) {
   return (
@@ -14,8 +24,9 @@ function LinkColumn({ title, links, external }: { title: string; links: NavLink[
                 href={l.href}
                 target={l.href.startsWith("http") ? "_blank" : undefined}
                 rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="text-[14px] hover:text-gold-deep transition-colors"
+                className="inline-flex items-center gap-2.5 text-[14px] hover:text-gold-deep transition-colors"
               >
+                <SocialIcon link={l} />
                 {l.label}
               </a>
             ) : (

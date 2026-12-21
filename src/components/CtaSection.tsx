@@ -3,7 +3,7 @@ import EnquiryButtons from "./EnquiryButtons";
 
 export default function CtaSection() {
   return (
-    <section className="bg-gradient-to-br from-sand via-sand to-gold-soft/30 text-center relative overflow-hidden px-7 max-md:px-4 py-30 border-y border-line">
+    <section className="bg-gradient-to-br from-[#a9e2fa] via-white to-[#a9e2fa] text-center relative overflow-hidden px-7 max-md:px-4 py-30 border-y border-line">
       <div className="absolute -inset-[10%] bg-[radial-gradient(circle_at_30%_40%,rgba(212,175,55,0.14),transparent_55%)] animate-kenburns" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(11,18,32,0.05),transparent_45%)]" />
       <div className="max-w-[1240px] mx-auto relative z-[2]">
