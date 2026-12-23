@@ -53,7 +53,7 @@ export default async function ProductDetailPage({
       </div>
       <div className="h-20 md:hidden" />
 
-      <section className="px-7 pb-25 max-md:px-0 max-md:pb-20">
+      <section data-sec="product-main" className="px-7 pb-25 max-md:px-0 max-md:pb-20">
         <Link href="/products" className="inline-flex items-center gap-2 text-muted text-[13px] mb-6.5 transition-all hover:text-gold-deep hover:gap-3 max-w-[1240px] mx-auto max-md:hidden">
           <ArrowLeft size={15} /> Back to Collection
         </Link>
@@ -122,7 +122,7 @@ export default async function ProductDetailPage({
 
       {/* Musical dancing fountains highlight — client text from PHOTO & DETAILS.pdf */}
       {slug === "dancing-fountains" && (
-        <section className="px-7 pb-20 max-md:px-4">
+        <section data-sec="product-range" className="px-7 pb-20 max-md:px-4">
           <Reveal className="mx-auto max-w-[1240px] rounded-2xl border border-gold/30 bg-navy-deep px-8 py-12 text-center max-md:px-5 max-md:py-10">
             <h2 className="font-serif text-[clamp(28px,4vw,44px)] font-bold leading-tight text-ink">
               Extreme Musical Fountains &amp;{" "}
@@ -153,7 +153,7 @@ export default async function ProductDetailPage({
 
       {/* Control panel process — client photos from Details.pdf */}
       {slug === "musical-fountains" && (
-        <section className="bg-sand px-7 py-20 max-md:px-4 max-md:py-16 mb-20">
+        <section data-sec="product-process" className="bg-sand px-7 py-20 max-md:px-4 max-md:py-16 mb-20">
           <div className="max-w-[1240px] mx-auto">
             <Reveal className="mb-10 max-w-[720px]">
               <div className="flex items-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">

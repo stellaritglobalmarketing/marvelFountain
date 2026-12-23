@@ -43,3 +43,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Full database export for the live server (contains the admin password hash)
+database/marvel_fountains-live.sql

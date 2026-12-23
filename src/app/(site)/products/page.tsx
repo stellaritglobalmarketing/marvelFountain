@@ -30,7 +30,7 @@ export default async function ProductsPage() {
       />
 
       {/* Statement */}
-      <section className="px-7 py-24 max-md:px-4 max-md:py-20">
+      <section data-sec="products-intro" className="px-7 py-24 max-md:px-4 max-md:py-20">
         <Reveal className="mx-auto max-w-[1240px]">
           <h3 className="max-w-[980px] text-[clamp(24px,3.2vw,38px)] font-bold font-serif leading-[1.35] text-ink max-md:text-[34px] max-md:font-normal max-md:leading-[1.2] max-md:tracking-[-0.025em]">
             We manufacture{" "}
@@ -70,7 +70,7 @@ export default async function ProductsPage() {
 
       {/* Category groups */}
       {categories.filter((g) => g.collections.length > 0).map((g) => (
-        <section key={g.slug} id={g.slug} className="scroll-mt-24 px-7 pb-20 max-md:scroll-mt-16 max-md:px-4">
+        <section data-sec="products-groups" key={g.slug} id={g.slug} className="scroll-mt-24 px-7 pb-20 max-md:scroll-mt-16 max-md:px-4">
           <Reveal className="mx-auto mb-8 flex max-w-[1240px] items-end justify-between gap-6 max-md:flex-col-reverse max-md:items-start max-md:gap-3">
             <h2 className="text-[clamp(24px,3vw,32px)] font-bold font-serif text-ink max-md:text-[40px] max-md:leading-[1.05] max-md:tracking-[-0.035em]">{g.name}</h2>
             <span className="text-xs font-semibold uppercase tracking-[3px] text-gold">
@@ -98,7 +98,7 @@ export default async function ProductsPage() {
       ))}
 
       {/* All products */}
-      <section className="bg-sand px-7 py-24 max-md:px-4 max-md:py-20">
+      <section data-sec="products-all" className="bg-sand px-7 py-24 max-md:px-4 max-md:py-20">
         <div className="mx-auto max-w-[1240px]">
           <Reveal className="mb-8 max-w-[640px]">
             <div className="flex items-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">

@@ -48,7 +48,7 @@ export default async function Footer() {
   ]);
 
   return (
-    <footer className="bg-sand text-muted px-7 max-md:px-4 pt-15 pb-6 border-t border-line">
+    <footer data-sec="footer" className="bg-sand text-muted px-7 max-md:px-4 pt-15 pb-6 border-t border-line">
       <div className="max-w-[1240px] mx-auto grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr] gap-11 pb-9 border-b border-line">
         <div>
           <div className="mb-3.5 inline-block bg-white rounded-lg p-2 shadow-[0_2px_10px_rgba(13,21,38,0.06)]">

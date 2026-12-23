@@ -172,11 +172,12 @@ export async function deleteRecord(key: string, id: number) {
 
 export async function saveSettings(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireAdmin();
-  const rows = settingFields.map((s) => [
+  // Only the fields on the page that was saved (Contact & Banners and Colours share this action).
+  const rows = settingFields.filter((s) => fd.has(s.k)).map((s) => [
     s.k,
     s.type === "color" ? cleanColor(fd.get(s.k)) : String(fd.get(s.k) ?? "").trim().slice(0, 2000),
   ]);
-  await execute("INSERT INTO settings (k, v) VALUES ? ON DUPLICATE KEY UPDATE v = VALUES(v)", [rows]);
+  if (rows.length) await execute("INSERT INTO settings (k, v) VALUES ? ON DUPLICATE KEY UPDATE v = VALUES(v)", [rows]);
   refreshSite();
   return { ok: true };
 }

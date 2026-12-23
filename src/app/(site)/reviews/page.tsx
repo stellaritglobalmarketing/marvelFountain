@@ -19,7 +19,7 @@ export default async function ReviewsPage() {
       <Header solid title="Reviews" />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Reviews" }]} />
 
-      <section className="bg-sand px-7 max-md:px-4 pb-30">
+      <section data-sec="reviews-list" className="bg-sand px-7 max-md:px-4 pb-30">
         <div className="max-w-[1240px] mx-auto">
           <Reveal className="max-w-[640px] mx-auto mb-15 text-center">
             <div className="flex items-center justify-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, ExternalLink, House, KeyRound, LogOut, Mail, Menu, Settings, X, type LucideIcon } from "lucide-react";
+import { ChevronDown, ExternalLink, House, KeyRound, LogOut, Mail, Menu, Palette, Settings, X, type LucideIcon } from "lucide-react";
 import { icons } from "./icons";
 
 type NavLink = { href: string; label: string; icon: string };
@@ -73,7 +73,8 @@ export default function AdminSidebar({
             {item("/admin/messages", "Enquiries", Mail, unread)}
             <div className="px-3 pt-4 pb-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Website content</div>
             {main.map((l) => item(l.href, l.label, icons[l.icon] ?? Settings))}
-            {item("/admin/settings", "Contact, Banners & Colours", Settings)}
+            {item("/admin/settings", "Contact & Banners", Settings)}
+            {item("/admin/colors", "Colours", Palette)}
 
             <details open={moreActive} className="group pt-3">
               <summary className="flex cursor-pointer list-none items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-500 hover:bg-slate-100">

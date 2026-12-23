@@ -33,7 +33,7 @@ export default async function ContactPage() {
       <Header solid title="Contact Us" />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Contact Us" }]} />
 
-      <section className="px-7 max-md:px-4 pb-20">
+      <section data-sec="contact-details" className="px-7 max-md:px-4 pb-20">
         <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14">
           <Reveal variant="fade-left">
             <div className="flex items-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
@@ -85,7 +85,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <section className="px-7 max-md:px-4 pb-30">
+      <section data-sec="contact-map" className="px-7 max-md:px-4 pb-30">
         <div className="max-w-[1240px] mx-auto">
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-4 mb-6">

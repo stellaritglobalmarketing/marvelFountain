@@ -25,7 +25,7 @@ export default async function ClientsSection() {
   const logos = await getClientLogos();
 
   return (
-    <section className="relative overflow-hidden bg-sand py-24 max-md:py-16">
+    <section data-sec="clients" className="relative overflow-hidden bg-sand py-24 max-md:py-16">
       <div className="pointer-events-none absolute -top-32 left-1/4 h-[340px] w-[340px] rounded-full bg-cyan/10 blur-[120px]" />
       <Reveal className="relative z-[1] mx-auto mb-12 grid max-w-[1240px] gap-6 px-7 max-md:px-4 lg:grid-cols-[1fr_1.2fr] lg:items-end">
         <div>

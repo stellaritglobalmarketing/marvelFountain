@@ -71,7 +71,7 @@ export default async function AboutPage() {
       />
 
       {/* Statement */}
-      <section className="px-7 max-md:px-4 py-28 max-md:py-20">
+      <section data-sec="about-intro" className="px-7 max-md:px-4 py-28 max-md:py-20">
         <Reveal className="mx-auto max-w-[980px] text-center max-md:text-left">
           <h2 className="text-[clamp(22px,2.8vw,32px)] font-light font-serif leading-[1.5] text-muted max-md:text-[25px] max-md:font-normal max-md:leading-[1.25] max-md:tracking-[-0.02em]">
             <strong className="font-bold text-ink max-md:font-normal">It&apos;s not just what we do; it&apos;s who we are.</strong> Marvel
@@ -83,7 +83,7 @@ export default async function AboutPage() {
 
       {/* Company story */}
       {story.length > 0 && (
-        <section className="px-7 max-md:px-4 pb-28 max-md:pb-20">
+        <section data-sec="about-story" className="px-7 max-md:px-4 pb-28 max-md:pb-20">
           <div className="mx-auto grid max-w-[1240px] gap-6 md:grid-cols-2">
             {story.map((p, i) => (
               <Reveal
@@ -100,7 +100,7 @@ export default async function AboutPage() {
       )}
 
       {/* Stats */}
-      <section className="bg-sand px-7 max-md:px-4 py-20">
+      <section data-sec="about-stats" className="bg-sand px-7 max-md:px-4 py-20">
         <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 sm:grid-cols-3">
           {stats.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.12} className="text-center sm:border-l sm:border-line sm:first:border-l-0">
@@ -116,7 +116,7 @@ export default async function AboutPage() {
       </section>
 
       {/* What makes us good */}
-      <section className="px-7 max-md:px-4 py-28 max-md:py-20">
+      <section data-sec="about-why" className="px-7 max-md:px-4 py-28 max-md:py-20">
         <div className="mx-auto max-w-[1240px]">
           <Reveal className="mx-auto mb-20 max-w-[720px] text-center max-md:mb-12 max-md:text-left">
             <div className="flex items-center justify-center max-md:justify-start gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
@@ -169,7 +169,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Process timeline */}
-      <section className="bg-navy-light px-7 max-md:px-4 py-28 max-md:py-20">
+      <section data-sec="about-process" className="bg-navy-light px-7 max-md:px-4 py-28 max-md:py-20">
         <div className="mx-auto max-w-[1240px]">
           <Reveal className="mb-16 max-w-[640px]">
             <div className="flex items-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
@@ -202,7 +202,7 @@ export default async function AboutPage() {
 
       {/* Fountain designs & services */}
       {(designs.length > 0 || services.length > 0) && (
-        <section className="px-7 max-md:px-4 py-28 max-md:py-20">
+        <section data-sec="about-build" className="px-7 max-md:px-4 py-28 max-md:py-20">
           <div className="mx-auto max-w-[1240px]">
             <Reveal className="mb-12 max-w-[640px]">
               <div className="flex items-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
@@ -223,7 +223,7 @@ export default async function AboutPage() {
 
       {/* Vision & mission */}
       {missionVision.length > 0 && (
-        <section className="bg-sand px-7 max-md:px-4 py-24 max-md:py-16">
+        <section data-sec="about-mission" className="bg-sand px-7 max-md:px-4 py-24 max-md:py-16">
           <div className="mx-auto grid max-w-[1240px] gap-10 md:grid-cols-2">
             {missionVision.map((m, i) => (
               <Reveal key={m.title} delay={i * 0.1}>

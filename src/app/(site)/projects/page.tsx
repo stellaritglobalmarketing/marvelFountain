@@ -28,7 +28,7 @@ export default async function ProjectsPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]}
       />
 
-      <section className="px-7 max-md:px-4 py-24 max-md:py-16">
+      <section data-sec="projects-intro" className="px-7 max-md:px-4 py-24 max-md:py-16">
         <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <Reveal>
             <h3 className="text-[clamp(24px,3.2vw,38px)] font-bold font-serif leading-[1.35] text-ink">
@@ -47,7 +47,7 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      <section className="bg-sand pt-24 pb-6">
+      <section data-sec="projects-featured" className="bg-sand pt-24 pb-6">
         <Reveal className="mx-auto mb-10 w-full max-w-[1240px] px-7 max-md:px-4">
           <h2 className="text-[24px] font-normal tracking-[-0.016em] text-ink">
             <strong className="font-semibold">Featured</strong>{" "}
@@ -73,7 +73,7 @@ export default async function ProjectsPage() {
 
       {/* All completed projects (photos managed under Photo Gallery → "Completed Projects") */}
       {completed.length > 0 && (
-        <section className="bg-paper px-7 py-24 max-md:px-4 max-md:py-16">
+        <section data-sec="projects-all" className="bg-paper px-7 py-24 max-md:px-4 max-md:py-16">
           <div className="mx-auto max-w-[1240px]">
             <Reveal className="mx-auto mb-10 max-w-[640px] text-center">
               <div className="flex items-center justify-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">

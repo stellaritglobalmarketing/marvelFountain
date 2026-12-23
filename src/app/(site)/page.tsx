@@ -44,13 +44,21 @@ export default async function Home() {
   ]);
   const phones = [settings.contact_phone, settings.contact_phone_2].filter(Boolean) as string[];
 
+  // "Want to create something beautiful?" section — editable in Admin → Contact & Banners.
+  const ctaHeading = settings.cta_heading?.trim() || "Want to create something beautiful?";
+  const ctaHighlight = settings.cta_highlight?.trim() || (settings.cta_heading?.trim() ? "" : "create");
+  const hlAt = ctaHighlight ? ctaHeading.indexOf(ctaHighlight) : -1;
+  const ctaLinkRaw = settings.cta_link?.trim() || "";
+  const ctaLink = /^(\/|https?:\/\/)/.test(ctaLinkRaw) ? ctaLinkRaw : "/contact";
+  const ctaImage = settings.cta_image?.trim() || "/media/products/musical-dancing-fountain-2.jpg";
+
   return (
     <>
       <Header />
       <HeroSlider slides={slides} />
 
       {/* Category tiles */}
-      <section className="mx-auto mt-6 grid max-w-[1600px] grid-cols-2 gap-3 px-3 sm:gap-5 sm:px-5 md:mt-10 lg:grid-cols-4">
+      <section data-sec="home-tiles" className="mx-auto mt-6 grid max-w-[1600px] grid-cols-2 gap-3 px-3 sm:gap-5 sm:px-5 md:mt-10 lg:grid-cols-4">
         {categories.map((c, i) => (
           <Reveal key={c.title} variant="zoom-in" delay={(i % 4) * 0.1}>
           <Link
@@ -84,7 +92,7 @@ export default async function Home() {
       </section>
 
       {/* Intro */}
-      <section className="bg-paper px-7 py-28 max-md:px-4 max-md:py-24">
+      <section data-sec="home-intro" className="bg-paper px-7 py-28 max-md:px-4 max-md:py-24">
         <div className="mx-auto max-w-[860px]">
           <Reveal>
             <h1 className="mb-8 font-serif text-[clamp(40px,6vw,72px)] font-bold leading-[1.02] max-md:text-[60px] max-md:leading-[1] tracking-[-0.035em] text-ink">
@@ -156,7 +164,7 @@ export default async function Home() {
       <ClientsSection />
 
       {/* Projects spotlight */}
-      <section className="bg-sand pt-24 pb-6">
+      <section data-sec="home-projects" className="bg-sand pt-24 pb-6">
         <SectionHeading strong="Projects" rest="Spotlight" />
         <ProjectsSpotlight projects={projects} />
         <div className="text-center">
@@ -170,7 +178,7 @@ export default async function Home() {
       </section>
 
       {/* Featured products */}
-      <section className="py-24">
+      <section data-sec="home-products" className="py-24">
         <SectionHeading strong="Featured" rest="Products" />
         <div className="mx-auto grid max-w-[1240px] grid-cols-2 gap-3 px-4 sm:gap-6 sm:px-7 lg:grid-cols-3">
           {products.slice(0, 6).map((p, i) => (
@@ -181,7 +189,7 @@ export default async function Home() {
 
       {/* Testimonials — hidden until there are reviews */}
       {testimonials.length > 0 && (
-        <section className="bg-sand py-24">
+        <section data-sec="home-reviews" className="bg-sand py-24">
           <SectionHeading strong="Client" rest="Stories" />
           <TestimonialSlider testimonials={testimonials} />
           <div className="mx-auto mt-8 max-w-[1240px] px-7 max-md:px-4">
@@ -196,20 +204,28 @@ export default async function Home() {
       )}
 
       {/* Contact band */}
-      <section className="bg-navy-light px-7 py-24 max-md:px-4 max-md:py-16">
+      <section data-sec="home-cta" className="bg-navy-light px-7 py-24 max-md:px-4 max-md:py-16">
         <div className="mx-auto grid max-w-[1240px] items-center gap-14 max-lg:gap-10 lg:grid-cols-[1fr_1.1fr]">
           <Reveal>
             <h3 className="text-[40px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink md:text-[54px]">
-              Want to <span className="italic text-cyan-deep">create</span> something beautiful?
+              {hlAt < 0 ? (
+                ctaHeading
+              ) : (
+                <>
+                  {ctaHeading.slice(0, hlAt)}
+                  <span className="italic text-cyan-deep">{ctaHighlight}</span>
+                  {ctaHeading.slice(hlAt + ctaHighlight.length)}
+                </>
+              )}
             </h3>
             <p className="mt-5 max-w-[460px] text-[17px] leading-relaxed text-muted">
-              Tell us about your space. We design, build and install the fountain to suit it.
+              {settings.cta_text?.trim() || "Tell us about your space. We design, build and install the fountain to suit it."}
             </p>
             <Link
-              href="/contact"
+              href={ctaLink}
               className="mt-8 inline-block rounded-full bg-gold px-9 py-4 text-[15px] font-semibold text-navy-deep transition-colors hover:bg-gold-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-deep"
             >
-              Get in touch
+              {settings.cta_button?.trim() || "Get in touch"}
             </Link>
             {phones.length > 0 && (
               <ul className="mt-9 flex flex-wrap gap-x-9 gap-y-4 border-t border-line pt-7">
@@ -229,8 +245,8 @@ export default async function Home() {
           </Reveal>
           <Reveal variant="zoom-in">
             <Image
-              src="/media/products/musical-dancing-fountain-2.jpg"
-              alt="Musical dancing fountain lit in blue at night"
+              src={ctaImage}
+              alt="Marvel Fountains fountain installation"
               width={1430}
               height={806}
               sizes="(max-width: 1024px) 100vw, 640px"

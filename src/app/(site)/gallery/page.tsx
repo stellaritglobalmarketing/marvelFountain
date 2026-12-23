@@ -45,7 +45,7 @@ export default async function GalleryPage() {
       </PageHero>
 
       {/* Photo gallery */}
-      <section id="photos" className="relative scroll-mt-20 overflow-hidden bg-paper px-7 py-24 max-md:px-4 max-md:py-16">
+      <section data-sec="gallery-photos" id="photos" className="relative scroll-mt-20 overflow-hidden bg-paper px-7 py-24 max-md:px-4 max-md:py-16">
         <div className="pointer-events-none absolute -top-40 -left-40 h-[420px] w-[420px] rounded-full bg-cyan/20 blur-[110px]" />
         <div className="pointer-events-none absolute top-40 -right-32 h-[380px] w-[380px] rounded-full bg-gold/15 blur-[110px]" />
         <div className="relative z-[1] mx-auto max-w-[1240px]">
@@ -61,7 +61,7 @@ export default async function GalleryPage() {
       </section>
 
       {/* Video gallery */}
-      <section id="videos" className="relative scroll-mt-20 overflow-hidden bg-sand px-7 py-24 max-md:px-4 max-md:py-16">
+      <section data-sec="gallery-videos" id="videos" className="relative scroll-mt-20 overflow-hidden bg-sand px-7 py-24 max-md:px-4 max-md:py-16">
         <div className="pointer-events-none absolute top-0 right-0 h-[360px] w-[360px] rounded-full bg-gold/12 blur-[120px]" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-[360px] w-[360px] rounded-full bg-cyan/12 blur-[120px]" />
         <div className="relative z-[1] mx-auto max-w-[1240px]">

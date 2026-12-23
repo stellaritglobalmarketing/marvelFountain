@@ -1,4 +1,4 @@
-import { themeColors } from "@/lib/theme";
+import { sectionGroups, sectionKey, themeColors } from "@/lib/theme";
 // Describes every table the admin panel can edit. Table and column names only ever
 // come from this file — never from the request — so they are safe to put in SQL.
 // Wording here is shown to the site owner, so keep it plain and non-technical.
@@ -391,6 +391,18 @@ export const settingGroups: {
     ],
   },
   {
+    title: "Home page — “Want to create something beautiful?” section",
+    fields: [
+      { k: "cta_heading", label: "Heading", type: "text", help: "Empty = “Want to create something beautiful?”" },
+      { k: "cta_highlight", label: "Word shown in blue italics", type: "text", help: "Must be a word from the heading. Empty = “create”. Its colour is the “Second colour” under Colours." },
+      { k: "cta_text", label: "Text under the heading", type: "textarea", help: "Empty = “Tell us about your space. We design, build and install the fountain to suit it.”" },
+      { k: "cta_button", label: "Button text", type: "text", help: "Empty = “Get in touch”." },
+      { k: "cta_link", label: "Button opens", type: "text", help: "A page like /contact or a full link like https://wa.me/91…. Empty = /contact." },
+      { k: "cta_image", label: "Photo", type: "image", help: "Empty = the blue musical fountain photo." },
+      { k: "sec_home-cta", label: "Background colour", type: "color", fallback: "#e9f2f8", help: "Press “Default” for the original light-blue gradient. The phone numbers shown here are the ones under Contact details above." },
+    ],
+  },
+  {
     title: "About page media",
     fields: [
       { k: "about_video", label: "Video", type: "video" },
@@ -399,15 +411,24 @@ export const settingGroups: {
   },
 ];
 
-settingGroups.push({
-  title: "Website colours",
-  fields: themeColors.map((c) => ({
-    k: c.k,
-    label: c.label,
-    type: "color" as const,
-    fallback: c.fallback,
-    help: `Default: ${c.fallback.toUpperCase()}. Press "Default" to go back to it.`,
-  })),
-});
+type SettingGroup = (typeof settingGroups)[number];
 
-export const settingFields = settingGroups.flatMap((g) => g.fields);
+// Shown on Admin → Colours (not on the Contact & Banners page).
+export const colourGroups: SettingGroup[] = [
+  {
+    title: "Main website colours",
+    fields: themeColors.map((c) => ({
+      k: c.k,
+      label: c.label,
+      type: "color" as const,
+      fallback: c.fallback,
+      help: `Default: ${c.fallback.toUpperCase()}.`,
+    })),
+  },
+  ...sectionGroups.map((g) => ({
+    title: `Section backgrounds — ${g.title}`,
+    fields: g.sections.map((s) => ({ k: sectionKey(s.id), label: s.label, type: "color" as const, fallback: "#ffffff" })),
+  })),
+];
+
+export const settingFields = [...settingGroups, ...colourGroups].flatMap((g) => g.fields);
