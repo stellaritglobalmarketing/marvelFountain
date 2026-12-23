@@ -17,6 +17,7 @@
   --cyan: #1aa6dc;
   --cyan-deep: #1e88c7;
   --cyan-soft: #8fb8cc;
+  --tint: #a9e2fa; /* light section gradient; changeable in Admin → Settings */
 }
 
 @theme inline {
@@ -60,7 +61,7 @@ body {
 section.bg-sand,
 section.bg-navy-light,
 footer.bg-sand {
-  background-image: linear-gradient(135deg, #a9e2fa 0%, #ffffff 50%, #a9e2fa 100%);
+  background-image: linear-gradient(135deg, var(--tint) 0%, #ffffff 50%, var(--tint) 100%);
 }
 
 @keyframes floatY {

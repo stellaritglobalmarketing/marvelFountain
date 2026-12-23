@@ -1,3 +1,4 @@
+import { themeColors } from "@/lib/theme";
 // Describes every table the admin panel can edit. Table and column names only ever
 // come from this file — never from the request — so they are safe to put in SQL.
 // Wording here is shown to the site owner, so keep it plain and non-technical.
@@ -366,7 +367,7 @@ export const getResource = (key: string) => resources.find((r) => r.key === key)
 
 export const settingGroups: {
   title: string;
-  fields: { k: string; label: string; type: "text" | "textarea" | "image" | "video"; help?: string }[];
+  fields: { k: string; label: string; type: "text" | "textarea" | "image" | "video" | "color"; help?: string; fallback?: string }[];
 }[] = [
   {
     title: "Contact details",
@@ -397,5 +398,16 @@ export const settingGroups: {
     ],
   },
 ];
+
+settingGroups.push({
+  title: "Website colours",
+  fields: themeColors.map((c) => ({
+    k: c.k,
+    label: c.label,
+    type: "color" as const,
+    fallback: c.fallback,
+    help: `Default: ${c.fallback.toUpperCase()}. Press "Default" to go back to it.`,
+  })),
+});
 
 export const settingFields = settingGroups.flatMap((g) => g.fields);

@@ -7,6 +7,7 @@ import { execute, pool, query } from "@/lib/db";
 import { endSession, hashPassword, requireAdmin, startSession, verifyPassword } from "@/lib/auth";
 import { getOptions } from "./data";
 import { getResource, settingFields } from "./resources";
+import { cleanColor } from "@/lib/theme";
 
 export type FormState = { error?: string; ok?: boolean };
 
@@ -171,7 +172,10 @@ export async function deleteRecord(key: string, id: number) {
 
 export async function saveSettings(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireAdmin();
-  const rows = settingFields.map((s) => [s.k, String(fd.get(s.k) ?? "").trim().slice(0, 2000)]);
+  const rows = settingFields.map((s) => [
+    s.k,
+    s.type === "color" ? cleanColor(fd.get(s.k)) : String(fd.get(s.k) ?? "").trim().slice(0, 2000),
+  ]);
   await execute("INSERT INTO settings (k, v) VALUES ? ON DUPLICATE KEY UPDATE v = VALUES(v)", [rows]);
   refreshSite();
   return { ok: true };

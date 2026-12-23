@@ -73,7 +73,7 @@ export default function AdminSidebar({
             {item("/admin/messages", "Enquiries", Mail, unread)}
             <div className="px-3 pt-4 pb-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Website content</div>
             {main.map((l) => item(l.href, l.label, icons[l.icon] ?? Settings))}
-            {item("/admin/settings", "Contact & Banners", Settings)}
+            {item("/admin/settings", "Contact, Banners & Colours", Settings)}
 
             <details open={moreActive} className="group pt-3">
               <summary className="flex cursor-pointer list-none items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-500 hover:bg-slate-100">
