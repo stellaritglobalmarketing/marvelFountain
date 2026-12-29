@@ -54,7 +54,7 @@ export default async function ProductDetailPage({
       <div className="h-20 md:hidden" />
 
       <section data-sec="product-main" className="px-7 pb-25 max-md:px-0 max-md:pb-20">
-        <Link href="/products" className="inline-flex items-center gap-2 text-muted text-[13px] mb-6.5 transition-all hover:text-gold-deep hover:gap-3 max-w-[1240px] mx-auto max-md:hidden">
+        <Link href="/products" className="inline-flex items-center gap-2 text-muted text-[13px] mb-6.5 transition-all hover:text-gold-ink hover:gap-3 max-w-[1240px] mx-auto max-md:hidden">
           <ArrowLeft size={15} /> Back to Collection
         </Link>
         <div className="max-w-[1240px] mx-auto grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[1.1fr_0.9fr] gap-15 items-start">
@@ -63,7 +63,7 @@ export default async function ProductDetailPage({
           </Reveal>
           <Reveal variant="fade-right" className="max-md:-mt-7 max-md:px-4">
             {product.badge && (
-              <div className="flex items-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold max-md:justify-center max-md:before:hidden">
+              <div className="flex items-center gap-3.5 mb-4.5 text-gold-ink text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold max-md:justify-center max-md:before:hidden">
                 {product.badge}
               </div>
             )}
@@ -83,7 +83,7 @@ export default async function ProductDetailPage({
               <div className="py-16 md:hidden">
                 <h2 className="mb-10 text-[46px] font-bold leading-[1.02] tracking-[-0.035em] text-ink">
                   Built with{" "}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-cyan">attention to detail.</span>
+                  <span className="text-ink">attention to detail.</span>
                 </h2>
                 <ul className="space-y-4">
                   {product.specs.map(([label, value]) => (
@@ -111,7 +111,7 @@ export default async function ProductDetailPage({
               </table>
             )}
             <div className="flex gap-4.5 flex-wrap mb-9 max-md:flex-col max-md:gap-3 max-md:[&_a]:w-full">
-              <Link href="/contact" className="text-center rounded-full bg-gradient-to-r from-gold to-gold-deep text-navy-deep px-8.5 py-4 text-xs font-bold tracking-widest uppercase shadow-[0_10px_30px_rgba(212,175,55,0.3)] transition-all hover:shadow-[0_14px_36px_rgba(212,175,55,0.45)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-[0_4px_10px_rgba(212,175,55,0.35)]">
+              <Link href="/contact" className="text-center rounded-full bg-gradient-to-b from-gold-soft via-gold to-gold-deep text-navy-deep px-8.5 py-4 text-xs font-bold tracking-widest uppercase shadow-[0_10px_30px_rgba(234,171,12,0.3)] transition-all hover:shadow-[0_14px_36px_rgba(234,171,12,0.45)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-[0_4px_10px_rgba(234,171,12,0.35)]">
                 Enquire Now
               </Link>
               <EnquiryButtons product={product.name} className="contents" />
@@ -123,10 +123,10 @@ export default async function ProductDetailPage({
       {/* Musical dancing fountains highlight — client text from PHOTO & DETAILS.pdf */}
       {slug === "dancing-fountains" && (
         <section data-sec="product-range" className="px-7 pb-20 max-md:px-4">
-          <Reveal className="mx-auto max-w-[1240px] rounded-2xl border border-gold/30 bg-navy-deep px-8 py-12 text-center max-md:px-5 max-md:py-10">
+          <Reveal className="mx-auto max-w-[1240px] on-dark rounded-2xl border border-gold/30 bg-navy-deep px-8 py-12 text-center max-md:px-5 max-md:py-10">
             <h2 className="font-serif text-[clamp(28px,4vw,44px)] font-bold leading-tight text-ink">
               Extreme Musical Fountains &amp;{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-cyan italic">Laser Shows</span>
+              <span className="text-ink italic">Laser Shows</span>
             </h2>
             <p className="mt-4 text-[17px] font-light text-muted">
               Exemplary crowd pleaser — a spectacular addition to any venue.
@@ -156,7 +156,7 @@ export default async function ProductDetailPage({
         <section data-sec="product-process" className="bg-sand px-7 py-20 max-md:px-4 max-md:py-16 mb-20">
           <div className="max-w-[1240px] mx-auto">
             <Reveal className="mb-10 max-w-[720px]">
-              <div className="flex items-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
+              <div className="flex items-center gap-3.5 mb-4.5 text-gold-ink text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
                 Our Process
               </div>
               <h2 className="text-[clamp(26px,3.6vw,38px)] font-bold text-ink font-serif max-md:text-[36px] max-md:leading-[1.05]">
@@ -177,7 +177,7 @@ export default async function ProductDetailPage({
                     <Image src={s.src} alt={s.title} fill sizes="(max-width: 640px) 360px, 290px" className="object-cover" />
                   </div>
                   <div className="flex items-start gap-2.5 p-3.5">
-                    <span className="font-serif text-lg font-bold text-gold">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-serif text-lg font-bold text-gold-ink">{String(i + 1).padStart(2, "0")}</span>
                     <span className="text-[13px] leading-snug text-ink">{s.title}</span>
                   </div>
                 </Reveal>
@@ -188,7 +188,7 @@ export default async function ProductDetailPage({
       )}
 
       <Reveal className="max-w-[1240px] mx-auto mb-7.5 px-7 max-md:mb-10 max-md:px-4">
-        <div className="flex items-center gap-3.5 mb-2.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
+        <div className="flex items-center gap-3.5 mb-2.5 text-gold-ink text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
           You May Also Like
         </div>
         <h3 className="text-2xl font-bold text-ink font-serif max-md:text-[40px] max-md:leading-[1.05] max-md:tracking-[-0.035em]">More From Our Collection</h3>

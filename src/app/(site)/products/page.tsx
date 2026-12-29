@@ -12,7 +12,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Our Products | Marvel Fountains" };
 
 const underlined =
-  "relative inline-block italic text-gold max-md:inline max-md:not-italic max-md:text-cyan max-md:after:hidden transition-colors hover:text-cyan after:absolute after:left-0 after:-bottom-0.5 after:h-[3px] after:w-full after:bg-cyan/70 after:transition-[width] after:duration-500 hover:after:w-0";
+  "relative inline-block italic text-cyan max-md:inline max-md:not-italic max-md:after:hidden transition-colors hover:text-cyan-deep after:absolute after:left-0 after:-bottom-0.5 after:h-[3px] after:w-full after:bg-gold after:transition-[width] after:duration-500 hover:after:w-0";
 
 export default async function ProductsPage() {
   const [categories, products, settings] = await Promise.all([getCategories(), getProducts(), getSettings()]);
@@ -58,7 +58,7 @@ export default async function ProductsPage() {
             <Reveal key={g.slug} delay={i * 0.06}>
               <a
                 href={`#${g.slug}`}
-                className="flex min-h-[70px] items-center justify-between rounded-[26px] bg-white/[0.04] px-6 text-[19px] font-medium tracking-[-0.01em] text-ink transition-colors active:bg-white/[0.08]"
+                className="flex min-h-[70px] items-center justify-between rounded-[26px] bg-paper px-6 text-[19px] font-medium tracking-[-0.01em] text-ink transition-colors active:bg-navy-light"
               >
                 {g.name}
                 <span className="text-[13px] font-normal text-muted">{g.collections.length}</span>
@@ -73,7 +73,7 @@ export default async function ProductsPage() {
         <section data-sec="products-groups" key={g.slug} id={g.slug} className="scroll-mt-24 px-7 pb-20 max-md:scroll-mt-16 max-md:px-4">
           <Reveal className="mx-auto mb-8 flex max-w-[1240px] items-end justify-between gap-6 max-md:flex-col-reverse max-md:items-start max-md:gap-3">
             <h2 className="text-[clamp(24px,3vw,32px)] font-bold font-serif text-ink max-md:text-[40px] max-md:leading-[1.05] max-md:tracking-[-0.035em]">{g.name}</h2>
-            <span className="text-xs font-semibold uppercase tracking-[3px] text-gold">
+            <span className="text-xs font-semibold uppercase tracking-[3px] text-gold-ink">
               {String(g.collections.length).padStart(2, "0")} Collections
             </span>
           </Reveal>
@@ -101,18 +101,18 @@ export default async function ProductsPage() {
       <section data-sec="products-all" className="bg-sand px-7 py-24 max-md:px-4 max-md:py-20">
         <div className="mx-auto max-w-[1240px]">
           <Reveal className="mb-8 max-w-[640px]">
-            <div className="flex items-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
+            <div className="flex items-center gap-3.5 mb-4.5 text-gold-ink text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
               Our Range
             </div>
             <h2 className="text-[clamp(28px,4vw,42px)] font-bold text-ink font-serif max-md:text-[44px] max-md:leading-[1.02] max-md:tracking-[-0.035em]">
-              All <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-cyan italic">Products</span>
+              All <span className="text-ink italic">Products</span>
             </h2>
           </Reveal>
           <ProductFilterGrid products={products} categoryBySlug={categoryBySlug} tabs={tabs} />
           <Reveal className="mt-14 text-center">
             <p className="text-muted font-light">
               Need something different?{" "}
-              <Link href="/contact" className="arrow-link font-semibold text-ink transition-colors hover:text-gold">
+              <Link href="/contact" className="arrow-link font-semibold text-ink transition-colors hover:text-gold-ink">
                 Talk to our design team
               </Link>
             </p>

@@ -39,7 +39,7 @@ export default async function ProjectsPage() {
           <Reveal delay={0.1} className="grid grid-cols-3 gap-6 border-t border-line pt-6">
             {stats.map((s) => (
               <div key={s.title}>
-                <div className="text-[32px] font-semibold text-gold">{s.value}</div>
+                <div className="text-[32px] font-semibold text-gold-ink">{s.value}</div>
                 <div className="text-[13px] font-light text-muted">{s.title}</div>
               </div>
             ))}
@@ -51,20 +51,20 @@ export default async function ProjectsPage() {
         <Reveal className="mx-auto mb-10 w-full max-w-[1240px] px-7 max-md:px-4">
           <h2 className="text-[24px] font-normal tracking-[-0.016em] text-ink">
             <strong className="font-semibold">Featured</strong>{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-cyan italic">Installations</span>
+            <span className="text-ink italic">Installations</span>
           </h2>
         </Reveal>
         <ProjectsSpotlight projects={projects} />
         <div className="flex flex-wrap justify-center gap-x-10">
           <Link
             href="/gallery#photos"
-            className="arrow-link inline-block px-4 py-10 text-[20px] font-medium text-ink transition-colors hover:text-gold"
+            className="arrow-link inline-block px-4 py-10 text-[20px] font-medium text-ink transition-colors hover:text-gold-ink"
           >
             Photo gallery
           </Link>
           <Link
             href="/gallery#videos"
-            className="arrow-link inline-block px-4 py-10 text-[20px] font-medium text-ink transition-colors hover:text-gold"
+            className="arrow-link inline-block px-4 py-10 text-[20px] font-medium text-ink transition-colors hover:text-gold-ink"
           >
             Watch project videos
           </Link>
@@ -73,10 +73,10 @@ export default async function ProjectsPage() {
 
       {/* All completed projects (photos managed under Photo Gallery → "Completed Projects") */}
       {completed.length > 0 && (
-        <section data-sec="projects-all" className="bg-paper px-7 py-24 max-md:px-4 max-md:py-16">
+        <section data-sec="projects-all" className="bg-page px-7 py-24 max-md:px-4 max-md:py-16">
           <div className="mx-auto max-w-[1240px]">
             <Reveal className="mx-auto mb-10 max-w-[640px] text-center">
-              <div className="flex items-center justify-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
+              <div className="flex items-center justify-center gap-3.5 mb-4.5 text-gold-ink text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
                 Projects Completed
               </div>
               <h2 className="text-[clamp(28px,4vw,42px)] max-md:text-[44px] max-md:leading-[1.02] max-md:tracking-[-0.035em] font-bold text-ink font-serif">Our work across India</h2>

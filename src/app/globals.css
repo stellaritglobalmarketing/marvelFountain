@@ -3,27 +3,41 @@
 :root {
   /* Light theme. navy / navy-deep stay dark: they are used for photo
      overlays, the lightbox and text on gold/cyan buttons. */
-  --ink: #0f2a40;
-  --muted: #4f6b80;
-  --line: rgba(15, 42, 64, 0.12);
-  --paper: #ffffff;
-  --sand: #f7fafc;
-  --navy: #0f2a40;
-  --navy-deep: #08131f;
-  --navy-light: #e9f2f8;
-  --gold: #f0c24b;
-  --gold-deep: #d4a83c;
-  --gold-soft: #f5d685;
-  --cyan: #1aa6dc;
-  --cyan-deep: #1e88c7;
-  --cyan-soft: #8fb8cc;
-  --tint: #a9e2fa; /* light section gradient; changeable in Admin → Settings */
+  --ink: #07132b;
+  --muted: #2f4459;
+  --line: rgba(1, 39, 61, 0.14);
+  --page: #ebf7fe; /* page background */
+  --paper: #ffffff; /* cards and form fields */
+  --sand: #f2faff;
+  --navy: #002841;
+  --navy-deep: #012438;
+  --navy-light: #e1f3fd;
+  --gold: #f7c411;
+  --gold-deep: #ebab03;
+  --gold-soft: #fdd854;
+  --gold-ink: #d5a30c; /* gold for small text on light backgrounds */
+  --cyan: #116fab;
+  --cyan-deep: #0f6098;
+  --cyan-soft: #55beea;
+  --tint: #c6eafc; /* light section gradient; changeable in Admin → Settings */
+}
+
+/* Navy areas (header, footer, dark cards): the same text-ink / text-muted /
+   bg-paper classes switch to light text on navy inside .on-dark. */
+.on-dark {
+  --ink: #ffffff;
+  --muted: #c3d6e3;
+  --line: rgba(255, 255, 255, 0.16);
+  --paper: var(--navy);
+  --gold-ink: var(--gold);
+  --cyan: #55beea;
 }
 
 @theme inline {
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-page: var(--page);
   --color-paper: var(--paper);
   --color-sand: var(--sand);
   --color-navy: var(--navy);
@@ -32,6 +46,7 @@
   --color-gold: var(--gold);
   --color-gold-deep: var(--gold-deep);
   --color-gold-soft: var(--gold-soft);
+  --color-gold-ink: var(--gold-ink);
   --color-cyan: var(--cyan);
   --color-cyan-deep: var(--cyan-deep);
   --color-cyan-soft: var(--cyan-soft);
@@ -48,7 +63,7 @@ html {
 }
 
 body {
-  background: var(--paper);
+  background: var(--page);
   color: var(--ink);
   line-height: 1.5;
   overflow-x: hidden;
@@ -57,11 +72,10 @@ body {
 }
 
 /* Light section gradient: light tint of the logo blue (#18c0f0) -> white -> tint.
-   Only full-width sections and the footer; cards keep plain sand. */
+   Only full-width sections; cards keep plain sand. */
 section.bg-sand,
-section.bg-navy-light,
-footer.bg-sand {
-  background-image: linear-gradient(135deg, var(--tint) 0%, #ffffff 50%, var(--tint) 100%);
+section.bg-navy-light {
+  background-image: linear-gradient(135deg, var(--tint) 0%, #f3fbff 50%, var(--tint) 100%);
 }
 
 @keyframes floatY {
@@ -124,11 +138,12 @@ nav a.nav-link::after {
   position: absolute;
   left: 0;
   bottom: -4px;
-  height: 1px;
+  height: 2px;
   width: 0;
   background: var(--gold);
   transition: width 0.3s ease;
 }
+nav a.nav-link[aria-current="page"]::after,
 nav a.nav-link:hover::after {
   width: 100%;
 }
@@ -183,12 +198,4 @@ nav a.nav-link:hover::after {
   .animate-marquee {
     animation: none;
   }
-}
-
-/* Home slider photos: only the outer edges soften into the dark background */
-.hero-photo {
-  mask-image:
-    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
-    linear-gradient(to bottom, transparent, #000 5%, #000 91%, transparent);
-  mask-composite: intersect;
 }

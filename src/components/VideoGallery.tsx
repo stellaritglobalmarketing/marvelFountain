@@ -38,7 +38,7 @@ export default function VideoGallery({ videos }: { videos: GalleryVideo[] }) {
             <button onClick={() => setPlaying(true)} className="group absolute inset-0 cursor-pointer" aria-label={`Play ${video.title}`}>
               <Image src={thumb(video.id)} alt={video.title} fill sizes="(max-width: 1024px) 100vw, 800px" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/30 to-navy-deep/10" />
-              <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold text-navy-deep shadow-[0_0_0_12px_rgba(240,194,75,0.2)] transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_0_0_18px_rgba(240,194,75,0.15)] max-sm:h-14 max-sm:w-14">
+              <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold text-navy-deep shadow-[0_0_0_12px_rgba(234,171,12,0.2)] transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_0_0_18px_rgba(234,171,12,0.15)] max-sm:h-14 max-sm:w-14">
                 <Play size={28} fill="currentColor" className="ml-1" />
               </span>
               <div className="absolute bottom-0 left-0 p-6 text-left max-sm:p-4">
@@ -56,7 +56,7 @@ export default function VideoGallery({ videos }: { videos: GalleryVideo[] }) {
             href={`https://www.youtube.com/watch?v=${video.id}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="arrow-link whitespace-nowrap text-ink transition-colors hover:text-gold"
+            className="arrow-link whitespace-nowrap text-ink transition-colors hover:text-gold-ink"
           >
             Watch on YouTube
           </a>
@@ -71,7 +71,7 @@ export default function VideoGallery({ videos }: { videos: GalleryVideo[] }) {
               className={`group flex w-full cursor-pointer items-center gap-4 rounded-xl border p-2.5 text-left transition-all duration-300 ${
                 i === current
                   ? "border-gold/60 bg-gold/10"
-                  : "border-line bg-navy-deep/40 hover:border-cyan/50 hover:bg-navy-deep/70"
+                  : "border-line bg-paper hover:border-cyan/50 hover:bg-navy-light"
               }`}
             >
               <span className="relative aspect-video w-[120px] shrink-0 overflow-hidden rounded-lg">
@@ -89,7 +89,7 @@ export default function VideoGallery({ videos }: { videos: GalleryVideo[] }) {
                 </span>
               </span>
               <span className="min-w-0">
-                <span className="block text-[10px] font-semibold uppercase tracking-[2px] text-gold">
+                <span className="block text-[10px] font-semibold uppercase tracking-[2px] text-gold-ink">
                   {String(i + 1).padStart(2, "0")} · {v.category}
                 </span>
                 <span className={`mt-0.5 block text-[15px] leading-snug ${i === current ? "text-ink" : "text-muted group-hover:text-ink"}`}>

@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Gallery | Marvel Fountains" };
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
+    <div className="flex items-center justify-center gap-3.5 mb-4.5 text-gold-ink text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
       {children}
     </div>
   );
@@ -45,7 +45,7 @@ export default async function GalleryPage() {
       </PageHero>
 
       {/* Photo gallery */}
-      <section data-sec="gallery-photos" id="photos" className="relative scroll-mt-20 overflow-hidden bg-paper px-7 py-24 max-md:px-4 max-md:py-16">
+      <section data-sec="gallery-photos" id="photos" className="relative scroll-mt-20 overflow-hidden bg-page px-7 py-24 max-md:px-4 max-md:py-16">
         <div className="pointer-events-none absolute -top-40 -left-40 h-[420px] w-[420px] rounded-full bg-cyan/20 blur-[110px]" />
         <div className="pointer-events-none absolute top-40 -right-32 h-[380px] w-[380px] rounded-full bg-gold/15 blur-[110px]" />
         <div className="relative z-[1] mx-auto max-w-[1240px]">
@@ -69,7 +69,7 @@ export default async function GalleryPage() {
             <Eyebrow>Video Gallery</Eyebrow>
             <h2 className="text-[clamp(28px,4vw,42px)] max-md:text-[44px] max-md:leading-[1.02] max-md:tracking-[-0.035em] font-bold text-ink mb-4 font-serif">
               See Our Fountains{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-cyan italic">in Motion</span>
+              <span className="text-ink italic">in Motion</span>
             </h2>
             <p className="text-muted text-[15.5px] font-light">
               Musical, dancing and programmable fountain shows we have designed and installed.

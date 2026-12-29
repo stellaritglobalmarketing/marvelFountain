@@ -2,11 +2,12 @@
 // An empty setting keeps the built-in colour from globals.css.
 
 export const themeColors = [
-  { k: "theme_paper", cssVar: "--paper", label: "Page background (the white)", fallback: "#ffffff" },
-  { k: "theme_gold", cssVar: "--gold", label: "Main colour (buttons, highlights)", fallback: "#f0c24b" },
-  { k: "theme_cyan", cssVar: "--cyan", label: "Second colour (links, accents)", fallback: "#1aa6dc" },
-  { k: "theme_ink", cssVar: "--ink", label: "Heading text colour", fallback: "#0f2a40" },
-  { k: "theme_tint", cssVar: "--tint", label: "Light background shade (section gradient)", fallback: "#a9e2fa" },
+  { k: "theme_paper", cssVar: "--page", label: "Page background (light blue)", fallback: "#ebf7fe" },
+  { k: "theme_gold", cssVar: "--gold", label: "Main colour (buttons, highlights)", fallback: "#f7c411" },
+  { k: "theme_cyan", cssVar: "--cyan", label: "Second colour (links, accents)", fallback: "#116fab" },
+  { k: "theme_ink", cssVar: "--ink", label: "Heading text colour", fallback: "#07132b" },
+  { k: "theme_navy", cssVar: "--navy", label: "Header and footer background (keep it dark)", fallback: "#002841" },
+  { k: "theme_tint", cssVar: "--tint", label: "Light background shade (section gradient)", fallback: "#c6eafc" },
 ] as const;
 
 // Every page section that carries a data-sec="…" attribute. Setting k is "sec_" + id.
@@ -16,7 +17,6 @@ export const sectionGroups: { title: string; sections: { id: string; label: stri
     sections: [
       { id: "home-tiles", label: "Picture tiles under the slider" },
       { id: "home-intro", label: "“Fountains” intro and numbers" },
-      { id: "home-projects", label: "Featured installations" },
       { id: "home-products", label: "Featured products" },
       { id: "home-reviews", label: "Client stories (reviews)" },
       { id: "home-cta", label: "“Want to create something beautiful?”" },
@@ -78,6 +78,12 @@ export function cleanColor(v: unknown): string {
   return HEX.test(s) ? s.toLowerCase() : "";
 }
 
+/** True when dark text reads better than white text on this #rrggbb colour. */
+function isLight(hex: string): boolean {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return 0.299 * r + 0.587 * g + 0.114 * b > 140;
+}
+
 /** CSS that overrides only the colours the admin changed. Values are always #rrggbb. */
 export function themeCss(settings: Record<string, string | undefined>): string {
   const vars: string[] = [];
@@ -86,7 +92,7 @@ export function themeCss(settings: Record<string, string | undefined>): string {
     if (!v || v === c.fallback) continue;
     vars.push(`${c.cssVar}:${v};`);
     if (c.cssVar === "--gold")
-      vars.push(`--gold-deep:color-mix(in srgb,${v} 86%,black);`, `--gold-soft:color-mix(in srgb,${v} 70%,white);`);
+      vars.push(`--gold-deep:color-mix(in srgb,${v} 86%,black);`, `--gold-soft:color-mix(in srgb,${v} 70%,white);`, `--gold-ink:color-mix(in srgb,${v} 86%,black);`);
     if (c.cssVar === "--cyan")
       vars.push(`--cyan-deep:color-mix(in srgb,${v} 88%,black);`, `--cyan-soft:color-mix(in srgb,${v} 50%,white);`);
   }
@@ -95,7 +101,13 @@ export function themeCss(settings: Record<string, string | undefined>): string {
   for (const g of sectionGroups)
     for (const s of g.sections) {
       const v = cleanColor(settings[sectionKey(s.id)]);
-      if (v) css += `:root [data-sec="${s.id}"]{background:${v}}`;
+      if (!v) continue;
+      // The footer has light text by default, so a light background needs dark text again.
+      const text =
+        s.id === "footer" && isLight(v)
+          ? `;--ink:${cleanColor(settings.theme_ink) || "#07132b"};--muted:#2f4459;--line:rgba(1,39,61,0.14);--gold-ink:#d5a30c`
+          : "";
+      css += `:root [data-sec="${s.id}"]{background:${v}${text}}`;
     }
   return css;
 }

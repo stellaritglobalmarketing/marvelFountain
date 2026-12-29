@@ -18,6 +18,7 @@ export default async function Header({ solid = false, title }: { solid?: boolean
 
   const navItems: NavItem[] = [
     { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
     {
       href: "/products",
       label: "Products",
@@ -55,7 +56,6 @@ export default async function Header({ solid = false, title }: { solid?: boolean
         ],
       },
     },
-    { href: "/about", label: "About" },
     { href: "/contact", label: "Contact Us" },
   ];
 

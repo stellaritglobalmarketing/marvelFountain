@@ -8,7 +8,7 @@ export default function Breadcrumb({ items }: { items: Crumb[] }) {
       {items.map((item, i) => (
         <span key={item.label}>
           {item.href ? (
-            <Link href={item.href} className="text-gold">
+            <Link href={item.href} className="text-gold-ink">
               {item.label}
             </Link>
           ) : (

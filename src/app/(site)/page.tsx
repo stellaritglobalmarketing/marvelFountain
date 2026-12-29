@@ -6,16 +6,15 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import HeroSlider from "@/components/HeroSlider";
 import ProductCard from "@/components/ProductCard";
-import ProjectsSpotlight from "@/components/ProjectsSpotlight";
 import ClientsSection from "@/components/ClientsSection";
 import TestimonialSlider from "@/components/TestimonialSlider";
 import CountUp from "@/components/CountUp";
+import Wave from "@/components/Wave";
 import {
   getBlocks,
   getHeroSlides,
   getHomeCollections,
   getProducts,
-  getProjects,
   getSettings,
   getTestimonials,
 } from "@/lib/queries";
@@ -25,19 +24,18 @@ function SectionHeading({ strong, rest }: { strong: string; rest: string }) {
     <Reveal className="mx-auto mb-10 w-full max-w-[1240px] px-7 max-md:px-4">
       <h2 className="text-[24px] font-normal tracking-[-0.016em] text-ink max-md:text-[46px] max-md:font-bold max-md:leading-[1.02] max-md:tracking-[-0.035em]">
         <strong className="font-semibold">{strong}</strong>{" "}
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-cyan italic max-md:not-italic">{rest}</span>
+        <span className="text-ink italic max-md:not-italic">{rest}</span>
       </h2>
     </Reveal>
   );
 }
 
 export default async function Home() {
-  const [slides, categories, stats, missionVision, projects, products, testimonials, settings] = await Promise.all([
+  const [slides, categories, stats, missionVision, products, testimonials, settings] = await Promise.all([
     getHeroSlides(),
     getHomeCollections(),
     getBlocks("home_stats"),
     getBlocks("home_mission"),
-    getProjects(),
     getProducts(),
     getTestimonials(true),
     getSettings(),
@@ -50,7 +48,7 @@ export default async function Home() {
   const hlAt = ctaHighlight ? ctaHeading.indexOf(ctaHighlight) : -1;
   const ctaLinkRaw = settings.cta_link?.trim() || "";
   const ctaLink = /^(\/|https?:\/\/)/.test(ctaLinkRaw) ? ctaLinkRaw : "/contact";
-  const ctaImage = settings.cta_image?.trim() || "/media/products/musical-dancing-fountain-2.jpg";
+  const ctaImage = settings.cta_image?.trim() || "/media/hero/cta-blue-show.jpg";
 
   return (
     <>
@@ -63,7 +61,7 @@ export default async function Home() {
           <Reveal key={c.title} variant="zoom-in" delay={(i % 4) * 0.1}>
           <Link
             href={c.href}
-            className="group relative block h-[46vw] overflow-hidden rounded-2xl bg-navy-deep shadow-[0_10px_30px_-12px_rgba(15,42,64,0.35)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.33,1,.68,1)] hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-18px_rgba(15,42,64,0.5)] lg:h-[22vw]"
+            className="group relative block h-[46vw] overflow-hidden rounded-2xl bg-navy-deep shadow-[0_10px_30px_-12px_rgba(1,37,56,0.35)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.33,1,.68,1)] hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-18px_rgba(1,37,56,0.5)] lg:h-[22vw]"
           >
             <Image
               src={c.image}
@@ -92,19 +90,19 @@ export default async function Home() {
       </section>
 
       {/* Intro */}
-      <section data-sec="home-intro" className="bg-paper px-7 py-28 max-md:px-4 max-md:py-24">
+      <section data-sec="home-intro" className="bg-page px-7 py-28 max-md:px-4 max-md:py-24">
         <div className="mx-auto max-w-[860px]">
           <Reveal>
             <h1 className="mb-8 font-serif text-[clamp(40px,6vw,72px)] font-bold leading-[1.02] max-md:text-[60px] max-md:leading-[1] tracking-[-0.035em] text-ink">
               Marvel{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-cyan">Fountains</span>
+              <span className="text-ink">Fountains</span>
             </h1>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mb-6 text-[19px] leading-[1.5] font-light text-muted md:text-[22px] max-md:mb-16 max-md:text-[25px] max-md:leading-[1.25] max-md:font-normal max-md:tracking-[-0.02em]">
               <strong className="font-medium text-ink max-md:font-normal">
                 One of the leading &amp; largest designers and manufacturers of fountains, based in{" "}
-                <span className="max-md:text-transparent max-md:bg-clip-text max-md:bg-gradient-to-r max-md:from-gold max-md:to-cyan">
+                <span className="text-ink">
                   Ahmedabad, Gujarat
                 </span>
                 .
@@ -136,7 +134,7 @@ export default async function Home() {
                     to={to}
                     suffix={suffix}
                     grouping={to < 1900 || to > 2100}
-                    className="block font-serif text-[clamp(34px,5vw,60px)] font-bold leading-none text-transparent bg-clip-text bg-gradient-to-r from-gold to-cyan"
+                    className="block font-serif text-[clamp(34px,5vw,60px)] font-bold leading-none text-ink"
                   />
                   {after && (
                     <div className="mt-2 text-[11px] font-semibold uppercase tracking-[2px] text-muted">{after}</div>
@@ -148,13 +146,13 @@ export default async function Home() {
           <div className="mt-14 grid gap-8 border-t border-line pt-10 sm:grid-cols-2">
             {missionVision.map((m, i) => (
               <Reveal key={m.title} delay={0.1 + i * 0.1}>
-                <div className="mb-2 text-xs font-semibold uppercase tracking-[3px] text-gold">{m.title}</div>
+                <div className="mb-2 text-xs font-semibold uppercase tracking-[3px] text-gold-ink">{m.title}</div>
                 <p className="text-[15.5px] font-light leading-relaxed text-muted">{m.body}</p>
               </Reveal>
             ))}
           </div>
           <Reveal delay={0.3} className="mt-10">
-            <Link href="/about" className="arrow-link text-[17px] font-medium text-ink transition-colors hover:text-gold">
+            <Link href="/about" className="arrow-link text-[17px] font-medium text-ink transition-colors hover:text-gold-ink">
               More about us
             </Link>
           </Reveal>
@@ -162,20 +160,6 @@ export default async function Home() {
       </section>
 
       <ClientsSection />
-
-      {/* Projects spotlight */}
-      <section data-sec="home-projects" className="bg-sand pt-24 pb-6">
-        <SectionHeading strong="Projects" rest="Spotlight" />
-        <ProjectsSpotlight projects={projects} />
-        <div className="text-center">
-          <Link
-            href="/projects"
-            className="arrow-link inline-block px-8 py-10 text-[20px] font-medium text-ink transition-colors hover:text-gold"
-          >
-            Explore our work
-          </Link>
-        </div>
-      </section>
 
       {/* Featured products */}
       <section data-sec="home-products" className="py-24">
@@ -195,7 +179,7 @@ export default async function Home() {
           <div className="mx-auto mt-8 max-w-[1240px] px-7 max-md:px-4">
             <Link
               href="/reviews"
-              className="arrow-link text-[18px] font-medium text-ink transition-colors hover:text-gold"
+              className="arrow-link text-[18px] font-medium text-ink transition-colors hover:text-gold-ink"
             >
               Read all reviews
             </Link>
@@ -204,8 +188,9 @@ export default async function Home() {
       )}
 
       {/* Contact band */}
-      <section data-sec="home-cta" className="bg-navy-light px-7 py-24 max-md:px-4 max-md:py-16">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-14 max-lg:gap-10 lg:grid-cols-[1fr_1.1fr]">
+      <section data-sec="home-cta" className="relative overflow-hidden bg-navy-light px-7 pt-24 pb-40 max-md:px-4 max-md:pt-16 max-md:pb-24">
+        <Wave variant="light" className="absolute inset-x-0 -bottom-px h-24 max-md:h-14" />
+        <div className="relative mx-auto grid max-w-[1240px] items-center gap-14 max-lg:gap-10 lg:grid-cols-[1fr_1.1fr]">
           <Reveal>
             <h3 className="text-[40px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink md:text-[54px]">
               {hlAt < 0 ? (

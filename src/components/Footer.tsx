@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import InstagramIcon from "@/components/InstagramIcon";
+import Wave from "@/components/Wave";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { getMenu, getSettings, type NavLink } from "@/lib/queries";
 
@@ -24,13 +25,13 @@ function LinkColumn({ title, links, external }: { title: string; links: NavLink[
                 href={l.href}
                 target={l.href.startsWith("http") ? "_blank" : undefined}
                 rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="inline-flex items-center gap-2.5 text-[14px] hover:text-gold-deep transition-colors"
+                className="inline-flex items-center gap-2.5 text-[14px] hover:text-gold-ink transition-colors"
               >
                 <SocialIcon link={l} />
                 {l.label}
               </a>
             ) : (
-              <Link href={l.href} className="text-[14px] hover:text-gold-deep transition-colors">{l.label}</Link>
+              <Link href={l.href} className="text-[14px] hover:text-gold-ink transition-colors">{l.label}</Link>
             )}
           </li>
         ))}
@@ -48,22 +49,22 @@ export default async function Footer() {
   ]);
 
   return (
-    <footer data-sec="footer" className="bg-sand text-muted px-7 max-md:px-4 pt-15 pb-6 border-t border-line">
-      <div className="max-w-[1240px] mx-auto grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr] gap-11 pb-9 border-b border-line">
+    <footer data-sec="footer" className="on-dark bg-navy text-muted px-7 max-md:px-4 pt-15 pb-6 border-t border-line">
+      <div className="max-w-[1240px] mx-auto grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr] gap-11 pb-6">
         <div>
-          <div className="mb-3.5 inline-block bg-white rounded-lg p-2 shadow-[0_2px_10px_rgba(13,21,38,0.06)]">
-            <Image src="/logo.png" alt="Marvel Fountains logo" height={73} width={249} className="w-auto" style={{ height: "52px", width: "auto" }} />
+          <div className="mb-3.5">
+            <Image src="/logo-header.png" alt="Marvel Fountains logo" height={73} width={249} className="w-auto" style={{ height: "52px", width: "auto" }} />
           </div>
           <p className="text-[16px] font-medium">{settings.footer_tagline}</p>
           <div className="mt-4 space-y-1.5 text-[14px]">
             {settings.contact_address && <p>{settings.contact_address}</p>}
             {[settings.contact_phone, settings.contact_phone_2].filter(Boolean).map((p) => (
-              <a key={p} href={`tel:${p!.replace(/[^\d+]/g, "")}`} className="block hover:text-gold-deep transition-colors">
+              <a key={p} href={`tel:${p!.replace(/[^\d+]/g, "")}`} className="block hover:text-gold-ink transition-colors">
                 {p}
               </a>
             ))}
             {[settings.contact_email, settings.contact_email_2].filter(Boolean).map((e) => (
-              <a key={e} href={`mailto:${e}`} className="block hover:text-gold-deep transition-colors">
+              <a key={e} href={`mailto:${e}`} className="block hover:text-gold-ink transition-colors">
                 {e}
               </a>
             ))}
@@ -72,6 +73,9 @@ export default async function Footer() {
         <LinkColumn title="Quick Links" links={quick} />
         <LinkColumn title="Products" links={products} />
         <LinkColumn title="Follow Us" links={social} external />
+      </div>
+      <div className="-mx-7 max-md:-mx-4">
+        <Wave variant="footer" className="h-20 max-md:h-12" />
       </div>
       <div className="max-w-[1240px] mx-auto mt-5.5 text-center text-xs text-muted">
         © 2026 Marvel Fountains. All Rights Reserved.

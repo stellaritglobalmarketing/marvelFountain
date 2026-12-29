@@ -68,7 +68,7 @@ export default function HeaderClient({
     <>
     {title && (
       <div
-        className={`md:hidden fixed inset-x-0 top-0 z-[99] flex h-14 items-center border-b border-line bg-paper/95 px-4 backdrop-blur-md transition-transform duration-300 ${
+        className={`on-dark md:hidden fixed inset-x-0 top-0 z-[99] flex h-14 items-center border-b border-line bg-paper/95 px-4 backdrop-blur-md transition-transform duration-300 ${
           tucked ? "translate-y-0" : "-translate-y-full"
         }`}
       >
@@ -81,10 +81,10 @@ export default function HeaderClient({
       </div>
     )}
     <header
-      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 max-md:border-b max-md:border-line max-md:bg-paper max-md:shadow-none max-md:backdrop-filter-none ${
+      className={`on-dark fixed top-0 left-0 right-0 z-[100] transition-all duration-300 max-md:border-b max-md:border-line max-md:bg-paper max-md:shadow-none max-md:backdrop-filter-none ${
         isSolidState
-          ? "bg-paper/95 border-b border-line shadow-[0_8px_30px_rgba(15,42,64,0.08)] backdrop-blur-md"
-          : "bg-gradient-to-b from-navy-deep/60 to-transparent"
+          ? "bg-paper border-b border-line shadow-[0_8px_30px_rgba(1,37,56,0.08)] backdrop-blur-md"
+          : "bg-paper"
       }`}
     >
       <div
@@ -122,8 +122,9 @@ export default function HeaderClient({
                   <Link
                     href={item.href}
                     onClick={closeAll}
-                    className={`nav-link font-medium text-[16px] pb-1 whitespace-nowrap transition-colors max-md:py-4 max-md:text-[28px] max-md:tracking-[-0.02em] max-md:text-ink max-md:after:hidden hover:text-cyan ${
-                      isActive(item.href) || mega === item.label ? "text-cyan" : isSolidState ? "text-ink" : "text-white"
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className={`nav-link font-medium text-[16px] pb-1 whitespace-nowrap transition-colors max-md:py-4 max-md:text-[28px] max-md:tracking-[-0.02em] max-md:after:hidden hover:text-gold ${
+                      isActive(item.href) || mega === item.label ? "text-gold" : "text-white"
                     }`}
                   >
                     {item.label}
@@ -133,7 +134,7 @@ export default function HeaderClient({
                       <ChevronDown
                         size={14}
                         className={`hidden md:block -ml-0.5 pb-0.5 transition-transform duration-300 ${
-                          mega === item.label ? "rotate-180 text-cyan" : isSolidState ? "text-ink/70" : "text-white/80"
+                          mega === item.label ? "rotate-180 text-gold" : "text-white/80"
                         }`}
                       />
                       <button
@@ -188,7 +189,7 @@ export default function HeaderClient({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
                         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                        className="max-md:hidden absolute left-0 right-0 top-full border-t border-line bg-paper/[0.98] shadow-[0_30px_60px_rgba(15,42,64,0.12)] backdrop-blur-md"
+                        className="max-md:hidden absolute left-0 right-0 top-full border-t border-line bg-paper shadow-[0_30px_60px_rgba(1,37,56,0.12)] backdrop-blur-md"
                       >
                         <MegaPanel menu={item.mega} onNavigate={closeAll} />
                       </motion.div>
@@ -222,7 +223,7 @@ export default function HeaderClient({
         <Link
           href="/contact"
           onClick={closeAll}
-          className="hidden lg:inline-flex items-center rounded-full bg-cyan px-6 py-2.5 font-semibold text-xs tracking-widest uppercase text-white whitespace-nowrap shadow-[0_6px_18px_rgba(63,197,240,0.35)] transition-all hover:shadow-[0_8px_24px_rgba(63,197,240,0.5)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-[0_2px_8px_rgba(63,197,240,0.4)]"
+          className="hidden lg:inline-flex items-center rounded-full bg-gradient-to-b from-gold-soft via-gold to-gold-deep px-6 py-2.5 font-semibold text-xs tracking-widest uppercase text-navy-deep whitespace-nowrap shadow-[0_6px_18px_rgba(234,171,12,0.3)] transition-all hover:shadow-[0_8px_24px_rgba(234,171,12,0.45)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-[0_2px_8px_rgba(234,171,12,0.35)]"
         >
           Get Quote
         </Link>

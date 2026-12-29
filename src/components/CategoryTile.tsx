@@ -64,7 +64,7 @@ export default function CategoryTile({
             <span className="block text-[clamp(18px,1.9vw,26px)] font-bold font-serif leading-[1.2] text-white transition-colors group-hover:text-gold">
               {title}
             </span>
-            {subtitle && <span className="mt-2 block max-w-[320px] text-[13px] font-light text-[#cfd0d1]">{subtitle}</span>}
+            {subtitle && <span className="mt-2 block max-w-[320px] text-[13px] font-light text-[#d5e6f0]">{subtitle}</span>}
           </motion.div>
           <span className="absolute bottom-6 left-7 text-[11px] font-semibold uppercase tracking-widest text-cyan opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0 max-md:left-5">
             Explore →

@@ -25,13 +25,13 @@ export default function ProductFilterGrid({
             key={t}
             onClick={() => setActive(t)}
             className={`relative cursor-pointer rounded-full px-6 py-2.5 text-xs font-semibold uppercase tracking-widest transition-colors ${
-              active === t ? "text-navy-deep" : "text-muted hover:text-ink"
+              active === t ? "text-white" : "bg-paper text-ink hover:text-cyan"
             }`}
           >
             {active === t && (
               <motion.span
                 layoutId="product-tab"
-                className="absolute inset-0 rounded-full bg-gradient-to-r from-gold to-gold-deep"
+                className="absolute inset-0 rounded-full bg-gradient-to-b from-[#014b70] to-[#00314c]"
                 transition={{ type: "spring", stiffness: 380, damping: 32 }}
               />
             )}

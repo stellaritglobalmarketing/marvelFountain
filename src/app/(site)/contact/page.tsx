@@ -36,7 +36,7 @@ export default async function ContactPage() {
       <section data-sec="contact-details" className="px-7 max-md:px-4 pb-20">
         <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14">
           <Reveal variant="fade-left">
-            <div className="flex items-center gap-3.5 mb-4.5 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
+            <div className="flex items-center gap-3.5 mb-4.5 text-gold-ink text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
               Contact Us
             </div>
             <h3 className="text-ink text-[26px] mb-4.5 font-bold font-serif">Let&apos;s Build Something Beautiful</h3>
@@ -50,7 +50,7 @@ export default async function ContactPage() {
                   key={label}
                   className="flex gap-5 items-center p-5 rounded-2xl border border-line bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition-all hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)] hover:border-gold/50"
                 >
-                  <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-gold/15 text-gold-deep shrink-0">
+                  <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-gold/15 text-gold-ink shrink-0">
                     <Icon size={20} strokeWidth={1.75} />
                   </div>
                   <div className="min-w-0">
@@ -62,7 +62,7 @@ export default async function ContactPage() {
                           href={href}
                           target={href.startsWith("http") ? "_blank" : undefined}
                           rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                          className="block text-sm leading-7 text-muted break-words transition-colors hover:text-gold"
+                          className="block text-sm leading-7 text-muted break-words transition-colors hover:text-gold-ink"
                         >
                           {text}
                         </a>
@@ -90,7 +90,7 @@ export default async function ContactPage() {
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
               <div>
-                <div className="flex items-center gap-3.5 mb-3 text-gold text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
+                <div className="flex items-center gap-3.5 mb-3 text-gold-ink text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
                   Visit Us
                 </div>
                 <h3 className="text-ink text-[26px] font-bold font-serif">Find Our Office</h3>
@@ -100,7 +100,7 @@ export default async function ContactPage() {
                 href={`https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-br from-gold to-gold-deep text-navy-deep text-sm font-semibold tracking-wide shadow-[0_6px_16px_rgba(212,175,55,0.3)] transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-b from-gold-soft via-gold to-gold-deep text-navy-deep text-sm font-semibold tracking-wide shadow-[0_6px_16px_rgba(234,171,12,0.3)] transition-opacity hover:opacity-90"
               >
                 <MapPin size={16} /> Get Directions
               </a>
