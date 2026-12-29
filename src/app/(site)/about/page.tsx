@@ -6,8 +6,7 @@ import Reveal from "@/components/Reveal";
 import CtaSection from "@/components/CtaSection";
 import PageHero from "@/components/PageHero";
 import CountUp from "@/components/CountUp";
-import { getBlocks, getSettings, type Block } from "@/lib/queries";
-import { ChevronRight } from "lucide-react";
+import { getBlocks, getSettings } from "@/lib/queries";
 import type { Metadata } from "next";
 
 const WHAT_WE_DO = [
@@ -30,23 +29,6 @@ const WHAT_WE_DO = [
 ];
 
 export const metadata: Metadata = { title: "About Us | Marvel Fountains" };
-
-function CheckList({ title, items }: { title: string; items: Block[] }) {
-  return (
-    <Reveal className="rounded-2xl border border-line bg-paper p-8 max-md:rounded-none max-md:border-0 max-md:bg-transparent max-md:p-0 max-md:py-6">
-      <h3 className="mb-6 text-[22px] font-bold font-serif text-ink max-md:mb-8 max-md:text-[34px] max-md:leading-[1.05] max-md:tracking-[-0.03em]">{title}</h3>
-      <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 max-md:gap-y-4">
-        {items.map((d) => (
-          <li key={d.title} className="flex gap-3 text-[15px] font-light text-muted max-md:text-[16px] max-md:font-normal max-md:leading-snug max-md:text-ink">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold max-md:hidden" />
-            <ChevronRight size={24} strokeWidth={3.5} className="-ml-1 shrink-0 text-cyan md:hidden" />
-            {d.title}
-          </li>
-        ))}
-      </ul>
-    </Reveal>
-  );
-}
 
 type Point = { title: string; body: string };
 
@@ -97,11 +79,8 @@ function StrengthList({ items, start }: { items: Point[]; start: number }) {
 }
 
 export default async function AboutPage() {
-  const [stats, process, designs, services, missionVision, settings] = await Promise.all([
+  const [stats, missionVision, settings] = await Promise.all([
     getBlocks("about_stats"),
-    getBlocks("about_process"),
-    getBlocks("about_designs"),
-    getBlocks("about_services"),
     getBlocks("home_mission"),
     getSettings(),
   ]);
@@ -173,12 +152,12 @@ export default async function AboutPage() {
       <section data-sec="about-why" className="px-7 max-md:px-4 py-28 max-md:py-20">
         <div className="mx-auto max-w-[1240px]">
           <Reveal className="mx-auto mb-20 max-w-[900px] text-center max-md:mb-12 max-md:text-left">
-            <div className="flex items-center justify-center max-md:justify-start gap-3.5 mb-4.5 text-gold-ink text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
+            <div className="flex items-center justify-center max-md:justify-start gap-3.5 mb-4.5 text-gold-ink text-[15px] font-semibold tracking-[4px] uppercase before:content-[''] before:w-12 before:h-px before:bg-gold">
               Why Marvel
             </div>
             <h2 className="text-[clamp(28px,4vw,42px)] max-md:text-[44px] max-md:leading-[1.02] max-md:tracking-[-0.035em] font-bold text-ink font-serif">
-              Experience, Expertise &amp;{" "}
-              <span className="italic text-gold-ink">Complete Fountain Solutions.</span>
+              Where Experience Meets{" "}
+              <span className="italic text-gold-ink">Technical Capability.</span>
             </h2>
           </Reveal>
 
@@ -221,59 +200,6 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* Process timeline */}
-      <section data-sec="about-process" className="bg-navy-light px-7 max-md:px-4 py-28 max-md:py-20">
-        <div className="mx-auto max-w-[1240px]">
-          <Reveal className="mb-16 max-w-[640px]">
-            <div className="flex items-center gap-3.5 mb-4.5 text-gold-ink text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
-              How We Work
-            </div>
-            <h2 className="text-[clamp(28px,4vw,42px)] max-md:text-[44px] max-md:leading-[1.02] max-md:tracking-[-0.035em] font-bold text-ink font-serif">
-              From idea to{" "}
-              <span className="text-ink italic">flowing water</span>
-            </h2>
-          </Reveal>
-
-          <div className="relative grid grid-cols-1 gap-10 md:grid-cols-5 md:gap-6">
-            <Reveal className="absolute left-0 right-0 top-[27px] hidden h-px md:block" variant="fade-left">
-              <div className="h-px w-full bg-gradient-to-r from-gold via-cyan to-transparent" />
-            </Reveal>
-            {process.map((p, i) => (
-              <Reveal key={p.value} delay={0.2 + i * 0.15} className="group relative max-md:flex max-md:gap-5">
-                <div className="relative z-[1] mb-6 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-paper font-serif text-lg font-bold text-gold-ink transition-all duration-300 group-hover:bg-gold group-hover:text-navy-deep group-hover:scale-110">
-                  {p.value}
-                </div>
-                <div>
-                  <h3 className="mb-2 text-[20px] font-bold font-serif text-ink">{p.title}</h3>
-                  <p className="text-[14px] font-light text-muted">{p.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Fountain designs & services */}
-      {(designs.length > 0 || services.length > 0) && (
-        <section data-sec="about-build" className="px-7 max-md:px-4 py-28 max-md:py-20">
-          <div className="mx-auto max-w-[1240px]">
-            <Reveal className="mb-12 max-w-[640px]">
-              <div className="flex items-center gap-3.5 mb-4.5 text-gold-ink text-xs font-semibold tracking-[3px] uppercase before:content-[''] before:w-8.5 before:h-px before:bg-gold">
-                What We Build
-              </div>
-              <h2 className="text-[clamp(28px,4vw,42px)] max-md:text-[44px] max-md:leading-[1.02] max-md:tracking-[-0.035em] font-bold text-ink font-serif">
-                Fountain designs &amp;{" "}
-                <span className="text-ink italic">services</span>
-              </h2>
-            </Reveal>
-            <div className="grid gap-6 lg:grid-cols-2">
-              {designs.length > 0 && <CheckList title="Fountain designs" items={designs} />}
-              {services.length > 0 && <CheckList title="Musical dancing fountains & services" items={services} />}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Vision & mission */}
       {missionVision.length > 0 && (

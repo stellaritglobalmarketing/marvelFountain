@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Wave from "@/components/Wave";
@@ -34,14 +34,24 @@ function SlidePhoto({ src, alt, priority }: { src: string; alt: string; priority
 export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0);
 
+  const videos = useRef<(HTMLVideoElement | null)[]>([]);
+  const next = () => setIndex((i) => (i + 1) % slides.length);
+
   useEffect(() => {
+    // A video slide plays from the start and moves on when it ends; photo slides use the timer
+    const v = videos.current[index];
+    if (v) {
+      v.currentTime = 0;
+      v.play().catch(() => {});
+      return;
+    }
     if (slides.length < 2) return;
     const id = setTimeout(() => setIndex((i) => (i + 1) % slides.length), INTERVAL);
     return () => clearTimeout(id);
   }, [index, slides.length]);
 
   return (
-    <section className="relative mt-20 aspect-video w-full overflow-hidden bg-navy-deep md:mt-[82px]">
+    <section className="relative mt-20 h-[min(56.25vw,calc(100svh-80px))] md:h-[min(56.25vw,calc(100svh-82px))] w-full overflow-hidden bg-navy-deep md:mt-[82px]">
       {slides.map((s, i) => {
         const active = i === index;
         return (
@@ -55,7 +65,19 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             className={`absolute inset-0 transition-opacity duration-1000 ${active ? "opacity-100 z-[1]" : "pointer-events-none opacity-0 z-0"}`}
           >
             {s.video ? (
-              <video className="h-full w-full object-cover" src={s.video} autoPlay loop muted playsInline />
+              <video
+                ref={(el) => {
+                  videos.current[i] = el;
+                }}
+                className="h-full w-full object-cover"
+                src={s.video}
+                autoPlay={i === 0}
+                loop={slides.length < 2}
+                muted
+                playsInline
+                preload="auto"
+                onEnded={() => active && slides.length > 1 && next()}
+              />
             ) : (
               <SlidePhoto src={s.image!} alt={s.title} priority={i === 0} />
             )}
@@ -64,24 +86,6 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       })}
 
       <Wave variant="hero" className="absolute inset-x-0 -bottom-px z-[2] h-10 max-md:h-7" />
-      <div className="absolute bottom-12 left-1/2 z-[3] flex w-full max-w-[1240px] -translate-x-1/2 gap-2.5 px-7 max-md:bottom-8 max-md:px-4">
-        {slides.map((s, i) => (
-          <button
-            key={s.title}
-            onClick={() => setIndex(i)}
-            aria-label={`Show slide ${i + 1}: ${s.title}`}
-            className="relative h-[3px] w-14 cursor-pointer overflow-hidden rounded-full bg-white/25"
-          >
-            {i === index && (
-              <span
-                key={index}
-                className="absolute inset-y-0 left-0 bg-gold"
-                style={{ animation: `slideProgress ${INTERVAL}ms linear forwards` }}
-              />
-            )}
-          </button>
-        ))}
-      </div>
     </section>
   );
 }

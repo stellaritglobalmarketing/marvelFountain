@@ -23,6 +23,7 @@ export default async function ProductsPage() {
     <>
       <Header title="Products" />
       <PageHero
+        contain
         title="Products"
         intro="Marvel offers a complete range of fountains for gardens, homes, hotels, lakes and public spaces."
         image={settings.hero_image_products ?? ""}
@@ -47,9 +48,9 @@ export default async function ProductsPage() {
             </a>
             .
           </h3>
-          <p className="mt-6 max-w-[640px] text-[15.5px] font-light text-muted max-md:mt-10 max-md:text-[17px]">
-            Every product follows the same premium build quality — high-grade materials, weatherproof finishes and
-            precision pumps for silent, reliable performance.
+          <p className="mt-6 max-w-[760px] text-[19px] leading-relaxed font-light text-muted max-md:mt-10 max-md:text-[18px]">
+            Our products are built using high-grade materials, weather-resistant finishes and quality components,
+            with a focus on durability and reliable performance.
           </p>
         </Reveal>
         {/* Mobile: Fontana-style rounded link cards */}

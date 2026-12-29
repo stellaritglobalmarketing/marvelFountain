@@ -40,6 +40,9 @@ try {
     await conn.query(await readFile(new URL("migrations/2026-12-pdf-products.sql", dir), "utf8"));
     await conn.query(await readFile(new URL("migrations/2026-12-gallery-duplicates.sql", dir), "utf8"));
     await conn.query(await readFile(new URL("migrations/2026-12-hero-house.sql", dir), "utf8"));
+    await conn.query(await readFile(new URL("migrations/2026-12-vision-mission.sql", dir), "utf8"));
+    await conn.query(await readFile(new URL("migrations/2026-12-stats.sql", dir), "utf8"));
+    await conn.query(await readFile(new URL("migrations/2026-12-home-stats.sql", dir), "utf8"));
 
     const username = env.ADMIN_USERNAME || "admin";
     const generated = !env.ADMIN_PASSWORD;

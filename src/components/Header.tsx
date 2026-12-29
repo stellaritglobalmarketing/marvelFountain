@@ -6,14 +6,12 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 // Server half of the header: builds the mega menus from the database, then hands
 // them to the interactive client header.
 export default async function Header({ solid = false, title }: { solid?: boolean; title?: string }) {
-  const [categories, photoCategories, videos, productsRec, productsBtns, galleryRec, galleryBtns] = await Promise.all([
+  const [categories, photoCategories, videos, productsRec, galleryRec] = await Promise.all([
     getCategories(),
     getGalleryCategories(),
     getVideos(),
     getMenu("header_products_recommended"),
-    getMenu("header_products_buttons"),
     getMenu("header_gallery_recommended"),
-    getMenu("header_gallery_buttons"),
   ]);
 
   const navItems: NavItem[] = [
@@ -24,7 +22,8 @@ export default async function Header({ solid = false, title }: { solid?: boolean
       label: "Products",
       mega: {
         recommended: productsRec,
-        buttons: productsBtns,
+        // Design Assistance / Get a Quote buttons removed from the menus
+        buttons: [],
         columns: categories
         // Outdoor / Indoor are kept on the Products page but hidden from the menu.
         .filter((c) => c.collections.length > 0 && !["outdoor", "indoor"].includes(c.slug))
@@ -41,7 +40,7 @@ export default async function Header({ solid = false, title }: { solid?: boolean
       label: "Gallery",
       mega: {
         recommended: galleryRec,
-        buttons: galleryBtns,
+        buttons: [],
         columns: [
           {
             title: "Photos",

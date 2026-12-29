@@ -10,10 +10,10 @@ export default function CtaSection() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(1,37,56,0.05),transparent_45%)]" />
       <div className="max-w-[1240px] mx-auto relative z-[2]">
         <h2 className="text-[32px] mb-4 font-semibold tracking-[-0.02em] text-ink md:text-[46px]">
-          Ready to Add a Fountain to Your Space?
+          Have a Fountain Project in Mind?
         </h2>
         <p className="text-muted mb-8.5 text-[18px] font-light">
-          Get a free consultation and custom quote from our design team today.
+          Connect with our team to discuss your project requirements and explore suitable fountain solutions.
         </p>
         <Link
           href="/contact"

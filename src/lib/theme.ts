@@ -2,12 +2,12 @@
 // An empty setting keeps the built-in colour from globals.css.
 
 export const themeColors = [
-  { k: "theme_paper", cssVar: "--page", label: "Page background (light blue)", fallback: "#ebf7fe" },
-  { k: "theme_gold", cssVar: "--gold", label: "Main colour (buttons, highlights)", fallback: "#f7c411" },
-  { k: "theme_cyan", cssVar: "--cyan", label: "Second colour (links, accents)", fallback: "#116fab" },
-  { k: "theme_ink", cssVar: "--ink", label: "Heading text colour", fallback: "#07132b" },
-  { k: "theme_navy", cssVar: "--navy", label: "Header and footer background (keep it dark)", fallback: "#002841" },
-  { k: "theme_tint", cssVar: "--tint", label: "Light background shade (section gradient)", fallback: "#c6eafc" },
+  { k: "theme_paper", cssVar: "--page", label: "Page background (light blue)", fallback: "#dff2fc" },
+  { k: "theme_gold", cssVar: "--gold", label: "Main colour (buttons, highlights)", fallback: "#f5b301" },
+  { k: "theme_cyan", cssVar: "--cyan", label: "Second colour (links, accents)", fallback: "#1b6fb0" },
+  { k: "theme_ink", cssVar: "--ink", label: "Heading text colour", fallback: "#0b1f3a" },
+  { k: "theme_navy", cssVar: "--navy", label: "Header and footer background (keep it dark)", fallback: "#0a2a47" },
+  { k: "theme_tint", cssVar: "--tint", label: "Light background shade (section gradient)", fallback: "#bfe6fa" },
 ] as const;
 
 // Every page section that carries a data-sec="…" attribute. Setting k is "sec_" + id.
@@ -105,7 +105,7 @@ export function themeCss(settings: Record<string, string | undefined>): string {
       // The footer has light text by default, so a light background needs dark text again.
       const text =
         s.id === "footer" && isLight(v)
-          ? `;--ink:${cleanColor(settings.theme_ink) || "#07132b"};--muted:#2f4459;--line:rgba(1,39,61,0.14);--gold-ink:#d5a30c`
+          ? `;--ink:${cleanColor(settings.theme_ink) || "#0b1f3a"};--muted:#34495e;--line:rgba(1,39,61,0.14);--gold-ink:#c98a00`
           : "";
       css += `:root [data-sec="${s.id}"]{background:${v}${text}}`;
     }

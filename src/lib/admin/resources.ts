@@ -393,9 +393,9 @@ export const settingGroups: {
   {
     title: "Home page — “Want to create something beautiful?” section",
     fields: [
-      { k: "cta_heading", label: "Heading", type: "text", help: "Empty = “Want to create something beautiful?”" },
-      { k: "cta_highlight", label: "Word shown in blue italics", type: "text", help: "Must be a word from the heading. Empty = “create”. Its colour is the “Second colour” under Colours." },
-      { k: "cta_text", label: "Text under the heading", type: "textarea", help: "Empty = “Tell us about your space. We design, build and install the fountain to suit it.”" },
+      { k: "cta_heading", label: "Heading", type: "text", help: "Empty = “Planning a Fountain Installation?”" },
+      { k: "cta_highlight", label: "Word shown in blue italics", type: "text", help: "Must be a word from the heading. Empty = “Fountain Installation”. Its colour is the “Second colour” under Colours." },
+      { k: "cta_text", label: "Text under the heading", type: "textarea", help: "Empty = “Talk to our team about your project requirements and discover the right solution for your space.”" },
       { k: "cta_button", label: "Button text", type: "text", help: "Empty = “Get in touch”." },
       { k: "cta_link", label: "Button opens", type: "text", help: "A page like /contact or a full link like https://wa.me/91…. Empty = /contact." },
       { k: "cta_image", label: "Photo", type: "image", help: "Empty = the blue musical fountain photo." },

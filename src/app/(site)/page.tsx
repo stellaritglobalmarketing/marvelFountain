@@ -5,7 +5,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import HeroSlider from "@/components/HeroSlider";
-import ProductCard from "@/components/ProductCard";
 import ClientsSection from "@/components/ClientsSection";
 import TestimonialSlider from "@/components/TestimonialSlider";
 import CountUp from "@/components/CountUp";
@@ -14,7 +13,6 @@ import {
   getBlocks,
   getHeroSlides,
   getHomeCollections,
-  getProducts,
   getSettings,
   getTestimonials,
 } from "@/lib/queries";
@@ -31,20 +29,19 @@ function SectionHeading({ strong, rest }: { strong: string; rest: string }) {
 }
 
 export default async function Home() {
-  const [slides, categories, stats, missionVision, products, testimonials, settings] = await Promise.all([
+  const [slides, categories, stats, missionVision, testimonials, settings] = await Promise.all([
     getHeroSlides(),
     getHomeCollections(),
     getBlocks("home_stats"),
     getBlocks("home_mission"),
-    getProducts(),
     getTestimonials(true),
     getSettings(),
   ]);
   const phones = [settings.contact_phone, settings.contact_phone_2].filter(Boolean) as string[];
 
-  // "Want to create something beautiful?" section — editable in Admin → Contact & Banners.
-  const ctaHeading = settings.cta_heading?.trim() || "Want to create something beautiful?";
-  const ctaHighlight = settings.cta_highlight?.trim() || (settings.cta_heading?.trim() ? "" : "create");
+  // "Planning a Fountain Installation?" section — editable in Admin → Contact & Banners.
+  const ctaHeading = settings.cta_heading?.trim() || "Planning a Fountain Installation?";
+  const ctaHighlight = settings.cta_highlight?.trim() || (settings.cta_heading?.trim() ? "" : "Fountain Installation");
   const hlAt = ctaHighlight ? ctaHeading.indexOf(ctaHighlight) : -1;
   const ctaLinkRaw = settings.cta_link?.trim() || "";
   const ctaLink = /^(\/|https?:\/\/)/.test(ctaLinkRaw) ? ctaLinkRaw : "/contact";
@@ -83,7 +80,7 @@ export default async function Home() {
           className="group relative flex h-[46vw] rounded-2xl border border-line bg-sand transition-[background-color,transform] duration-300 hover:-translate-y-1.5 hover:bg-gold lg:h-[22vw]"
         >
           <span className="p-7 text-[20px] font-medium tracking-[-0.02em] text-ink lg:text-[26px] lg:font-semibold transition-colors group-hover:text-navy-deep max-md:p-5">
-            All Products +
+            EXPLORE ALL PRODUCTS +
           </span>
         </Link>
         </Reveal>
@@ -101,21 +98,17 @@ export default async function Home() {
           <Reveal delay={0.1}>
             <p className="mb-6 text-[19px] leading-[1.5] font-light text-muted md:text-[22px] max-md:mb-16 max-md:text-[25px] max-md:leading-[1.25] max-md:font-normal max-md:tracking-[-0.02em]">
               <strong className="font-medium text-ink max-md:font-normal">
-                One of the leading &amp; largest designers and manufacturers of fountains, based in{" "}
-                <span className="text-ink">
-                  Ahmedabad, Gujarat
-                </span>
-                .
+                Established in 1998, Marvel Fountains is an Ahmedabad-based fountain manufacturing and contracting
+                company.
               </strong>{" "}
-              Founded in 1998, we build all types of programmable, architectural, floating, sequential and
-              musical fountains — always looking for new creative &amp; innovative solutions for our customers.
+              We undertake projects across residential, hospitality, commercial and public developments.
             </p>
           </Reveal>
           <Reveal delay={0.2}>
             <p className="text-[19px] leading-[1.5] font-light text-muted md:text-[22px] max-md:text-[25px] max-md:leading-[1.25] max-md:font-normal max-md:tracking-[-0.02em]">
-              We undertake turnkey jobs — survey, design, supply and installation of all types of fountains, water
-              games and musical dancing fountains, to your requirements or our own designs — along with servicing
-              &amp; maintenance contracts.
+              Our in-house manufacturing facilities, technical expertise and experienced team enable us to deliver
+              dependable fountain solutions. We also offer professional servicing and ongoing maintenance support
+              tailored to our clients&apos; requirements.
             </p>
           </Reveal>
           {/* Stats like "Since 1998" / "1200+ Projects" — the number counts up, the words become the label */}
@@ -161,16 +154,6 @@ export default async function Home() {
 
       <ClientsSection />
 
-      {/* Featured products */}
-      <section data-sec="home-products" className="py-24">
-        <SectionHeading strong="Featured" rest="Products" />
-        <div className="mx-auto grid max-w-[1240px] grid-cols-2 gap-3 px-4 sm:gap-6 sm:px-7 lg:grid-cols-3">
-          {products.slice(0, 6).map((p, i) => (
-            <ProductCard key={p.slug} product={p} delay={(i % 6) * 0.08} />
-          ))}
-        </div>
-      </section>
-
       {/* Testimonials — hidden until there are reviews */}
       {testimonials.length > 0 && (
         <section data-sec="home-reviews" className="bg-sand py-24">
@@ -204,7 +187,7 @@ export default async function Home() {
               )}
             </h3>
             <p className="mt-5 max-w-[460px] text-[17px] leading-relaxed text-muted">
-              {settings.cta_text?.trim() || "Tell us about your space. We design, build and install the fountain to suit it."}
+              {settings.cta_text?.trim() || "Talk to our team about your project requirements and discover the right solution for your space."}
             </p>
             <Link
               href={ctaLink}

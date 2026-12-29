@@ -2,11 +2,11 @@ import Image from "next/image";
 import Reveal from "./Reveal";
 import { getClientLogos } from "@/lib/queries";
 
-function LogoRow({ items }: { items: string[] }) {
+function LogoRow({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
   // Track holds the list twice so the -50% translate loops seamlessly
   return (
     <div className="group flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
-      <div className={`flex w-max shrink-0 gap-5 py-2 group-hover:[animation-play-state:paused] animate-marquee`}>
+      <div className={`flex w-max shrink-0 gap-5 py-2 group-hover:[animation-play-state:paused] ${reverse ? "animate-marquee-reverse" : "animate-marquee"}`}>
         {[...items, ...items].map((src, i) => (
           <div
             key={`${src}-${i}`}
@@ -23,6 +23,7 @@ function LogoRow({ items }: { items: string[] }) {
 
 export default async function ClientsSection() {
   const logos = await getClientLogos();
+  const half = Math.ceil(logos.length / 2);
 
   return (
     <section data-sec="clients" className="relative overflow-hidden bg-sand py-24 max-md:py-16">
@@ -38,12 +39,13 @@ export default async function ClientsSection() {
           </h2>
         </div>
         <p className="text-[15.5px] font-light leading-relaxed text-muted">
-          We wish to develop good &amp; long-lasting business relationships with our clients. Every order is built to a
-          high standard and reaches our clients on time and in the desired condition.
+          Our clientele includes leading organisations and well-recognised names, reflecting the trust we have earned
+          over the years.
         </p>
       </Reveal>
-      <div className="relative z-[1]">
-        <LogoRow items={logos} />
+      <div className="relative z-[1] flex flex-col gap-5 max-sm:gap-4">
+        <LogoRow items={logos.slice(0, half)} />
+        <LogoRow items={logos.slice(half)} reverse />
       </div>
     </section>
   );

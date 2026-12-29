@@ -3,23 +3,23 @@
 :root {
   /* Light theme. navy / navy-deep stay dark: they are used for photo
      overlays, the lightbox and text on gold/cyan buttons. */
-  --ink: #07132b;
-  --muted: #2f4459;
+  --ink: #0b1f3a;
+  --muted: #34495e;
   --line: rgba(1, 39, 61, 0.14);
-  --page: #ebf7fe; /* page background */
+  --page: #dff2fc; /* page background */
   --paper: #ffffff; /* cards and form fields */
-  --sand: #f2faff;
-  --navy: #002841;
-  --navy-deep: #012438;
-  --navy-light: #e1f3fd;
-  --gold: #f7c411;
-  --gold-deep: #ebab03;
-  --gold-soft: #fdd854;
-  --gold-ink: #d5a30c; /* gold for small text on light backgrounds */
-  --cyan: #116fab;
-  --cyan-deep: #0f6098;
+  --sand: #eef8fe;
+  --navy: #0a2a47;
+  --navy-deep: #061f36;
+  --navy-light: #d3edfb;
+  --gold: #f5b301;
+  --gold-deep: #e09a00;
+  --gold-soft: #fccb45;
+  --gold-ink: #c98a00; /* gold for small text on light backgrounds */
+  --cyan: #1b6fb0;
+  --cyan-deep: #145a92;
   --cyan-soft: #55beea;
-  --tint: #c6eafc; /* light section gradient; changeable in Admin → Settings */
+  --tint: #bfe6fa; /* light section gradient; changeable in Admin → Settings */
 }
 
 /* Navy areas (header, footer, dark cards): the same text-ink / text-muted /
@@ -192,10 +192,14 @@ nav a.nav-link:hover::after {
   }
 }
 .animate-marquee {
-  animation: marquee 90s linear infinite;
+  animation: marquee 45s linear infinite;
+}
+.animate-marquee-reverse {
+  animation: marquee 45s linear infinite reverse;
 }
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .animate-marquee-reverse {
     animation: none;
   }
 }

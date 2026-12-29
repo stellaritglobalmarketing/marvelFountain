@@ -12,6 +12,7 @@ export default function PageHero({
   crumbs,
   tall = false,
   bright = false,
+  contain = false,
   intro,
   children,
 }: {
@@ -21,6 +22,8 @@ export default function PageHero({
   tall?: boolean;
   /** Photo stays bright: dark only behind the text on the left, title sits near the top. */
   bright?: boolean;
+  /** Show the whole photo (no crop); the empty sides are filled with a blurred copy. */
+  contain?: boolean;
   intro?: React.ReactNode;
   children?: React.ReactNode;
 }) {
@@ -31,8 +34,15 @@ export default function PageHero({
           tall ? "md:min-h-[88vh]" : "md:min-h-[58vh]"
         }`}
       >
-        <div className="relative overflow-hidden bg-navy-deep max-md:mt-20 max-md:h-[72svh] md:absolute md:inset-0">
-          <Image src={image} alt="" fill priority sizes="100vw" className={`object-cover animate-kenburns ${bright ? "object-[78%_center]" : ""}`} />
+        <div className={`relative overflow-hidden bg-navy-deep max-md:mt-20 max-md:h-[72svh] md:absolute md:inset-0 ${contain ? "md:top-[82px]" : ""}`}>
+          {contain ? (
+            <>
+              <Image src={image} alt="" aria-hidden fill sizes="20vw" className="hidden scale-110 object-cover opacity-70 blur-2xl md:block" />
+              <Image src={image} alt="" fill priority sizes="100vw" className="object-cover md:object-contain" />
+            </>
+          ) : (
+            <Image src={image} alt="" fill priority sizes="100vw" className={`object-cover animate-kenburns ${bright ? "object-[78%_center]" : ""}`} />
+          )}
           {bright ? (
             <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(1,22,38,0.7),rgba(1,22,38,0.35)_45%,transparent_70%),linear-gradient(180deg,rgba(1,22,38,0.55),transparent_30%)] md:block" />
           ) : (
