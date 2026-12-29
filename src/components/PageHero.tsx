@@ -13,6 +13,7 @@ export default function PageHero({
   tall = false,
   bright = false,
   contain = false,
+  imageClass,
   intro,
   children,
 }: {
@@ -24,6 +25,8 @@ export default function PageHero({
   bright?: boolean;
   /** Show the whole photo (no crop); the empty sides are filled with a blurred copy. */
   contain?: boolean;
+  /** Override the photo position (turns off the slow zoom), e.g. "object-[center_75%]". */
+  imageClass?: string;
   intro?: React.ReactNode;
   children?: React.ReactNode;
 }) {
@@ -41,7 +44,7 @@ export default function PageHero({
               <Image src={image} alt="" fill priority sizes="100vw" className="object-cover md:object-contain" />
             </>
           ) : (
-            <Image src={image} alt="" fill priority sizes="100vw" className={`object-cover animate-kenburns ${bright ? "object-[78%_center]" : ""}`} />
+            <Image src={image} alt="" fill priority sizes="100vw" className={`object-cover ${imageClass ?? `animate-kenburns ${bright ? "object-[78%_center]" : ""}`}`} />
           )}
           {bright ? (
             <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(1,22,38,0.7),rgba(1,22,38,0.35)_45%,transparent_70%),linear-gradient(180deg,rgba(1,22,38,0.55),transparent_30%)] md:block" />
