@@ -8,10 +8,20 @@ import type { HeroSlide } from "@/lib/queries";
 
 const INTERVAL = 7000;
 
-// Landscape photos fill the slide edge to edge. Square or portrait ones are shown whole, over a
-// blurred copy of themselves, because filling the slide would cut off most of the fountain.
+// Wide photos fill the slide, keeping the fountain part of each photo in view. Square or tall
+// photos would lose most of the fountain that way, so they are shown whole over a blurred copy.
+// Which part of each photo to keep when the screen is wider than the photo.
+const FOCUS: Record<string, string> = {
+  "house-fountain": "object-bottom",
+  "floating-park": "object-top",
+};
+const focusFor = (src: string) => Object.entries(FOCUS).find(([k]) => src.includes(k))?.[1] ?? "object-[center_35%]";
+
 function SlidePhoto({ src, alt, priority }: { src: string; alt: string; priority: boolean }) {
   const [narrow, setNarrow] = useState(false);
+  const check = (img: HTMLImageElement | null) => {
+    if (img?.complete && img.naturalWidth) setNarrow(img.naturalWidth / img.naturalHeight < 1.5);
+  };
   return (
     <>
       {narrow && <Image src={src} alt="" aria-hidden fill sizes="10vw" className="scale-110 object-cover opacity-70 blur-2xl" />}
@@ -21,11 +31,9 @@ function SlidePhoto({ src, alt, priority }: { src: string; alt: string; priority
         fill
         priority={priority}
         sizes="100vw"
-        className={narrow ? "object-contain" : "object-cover"}
-        ref={(img) => {
-          if (img?.complete && img.naturalWidth) setNarrow(img.naturalWidth / img.naturalHeight < 1.4);
-        }}
-        onLoad={(e) => setNarrow(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight < 1.4)}
+        className={narrow ? "object-contain" : `object-cover ${focusFor(src)}`}
+        ref={check}
+        onLoad={(e) => check(e.currentTarget)}
       />
     </>
   );
@@ -51,7 +59,7 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   }, [index, slides.length]);
 
   return (
-    <section className="relative mt-20 h-[min(56.25vw,calc(100svh-80px))] md:h-[min(56.25vw,calc(100svh-82px))] w-full overflow-hidden bg-navy-deep md:mt-[82px]">
+    <section className="relative mt-20 h-[56.25vw] md:h-[max(100svh,56.25vw)] w-full overflow-hidden bg-navy-deep md:mt-0">
       {slides.map((s, i) => {
         const active = i === index;
         return (
@@ -69,7 +77,7 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                 ref={(el) => {
                   videos.current[i] = el;
                 }}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-[center_80%]"
                 src={s.video}
                 autoPlay={i === 0}
                 loop={slides.length < 2}

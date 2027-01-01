@@ -20,7 +20,8 @@ export default async function ProductsPage() {
       <Header title="Products" />
       <PageHero
         bright
-        imageClass="object-[center_80%]"
+        imageClass="object-[right_center]"
+        heightClass="md:min-h-[calc(26.75vw+40px)]"
         title="Products"
         intro="Marvel offers a complete range of fountains for gardens, homes, hotels, lakes and public spaces."
         image="/media/hero/products-show.jpg"
@@ -28,9 +29,9 @@ export default async function ProductsPage() {
       />
 
       {/* Statement */}
-      <section data-sec="products-intro" className="px-7 py-24 max-md:px-4 max-md:py-20">
+      <section data-sec="products-intro" className="px-7 pt-10 pb-24 max-md:px-4 max-md:py-20">
         <Reveal className="mx-auto max-w-[1240px]">
-          <h3 className="max-w-[980px] text-[clamp(24px,3.2vw,38px)] font-bold font-serif leading-[1.35] text-ink max-md:text-[34px] max-md:font-normal max-md:leading-[1.2] max-md:tracking-[-0.025em]">
+          <h3 className="max-w-[1240px] text-[clamp(24px,3.2vw,38px)] font-bold font-serif leading-[1.35] text-ink max-md:text-[34px] max-md:font-normal max-md:leading-[1.2] max-md:tracking-[-0.025em]">
             We manufacture{" "}
             <a href="#range" className={underlined}>
               musical, floating &amp; laminar fountains
@@ -85,7 +86,7 @@ export default async function ProductsPage() {
                 subtitle={t.subtitle}
                 href={t.href}
                 image={t.image}
-                className={g.collections.length > 2 ? "aspect-[3/4]" : "aspect-[3/4] lg:aspect-[16/10]"}
+                className={g.collections.length > 2 ? "aspect-square lg:aspect-[4/3]" : "aspect-square lg:aspect-[16/10]"}
               />
             ))}
           </div>

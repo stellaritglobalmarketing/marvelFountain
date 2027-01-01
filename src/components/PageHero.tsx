@@ -14,6 +14,7 @@ export default function PageHero({
   bright = false,
   contain = false,
   imageClass,
+  heightClass,
   intro,
   children,
 }: {
@@ -27,6 +28,8 @@ export default function PageHero({
   contain?: boolean;
   /** Override the photo position (turns off the slow zoom), e.g. "object-[center_75%]". */
   imageClass?: string;
+  /** Override the desktop banner height, e.g. to match a wide photo. */
+  heightClass?: string;
   intro?: React.ReactNode;
   children?: React.ReactNode;
 }) {
@@ -34,10 +37,10 @@ export default function PageHero({
     <>
       <section
         className={`relative overflow-hidden bg-page md:flex md:bg-navy-deep ${bright ? "md:items-start" : "md:items-end"} ${
-          tall ? "md:min-h-[88vh]" : "md:min-h-[58vh]"
+          heightClass ?? (tall ? "md:min-h-[88vh]" : "md:min-h-[58vh]")
         }`}
       >
-        <div className={`relative overflow-hidden bg-navy-deep max-md:mt-20 max-md:h-[72svh] md:absolute md:inset-0 ${contain ? "md:top-[82px]" : ""}`}>
+        <div className={`relative overflow-hidden bg-navy-deep max-md:mt-20 max-md:h-[72svh] md:absolute md:inset-0 ${imageClass ? "md:bottom-10" : ""}`}>
           {contain ? (
             <>
               <Image src={image} alt="" aria-hidden fill sizes="20vw" className="hidden scale-110 object-cover opacity-70 blur-2xl md:block" />
@@ -47,7 +50,7 @@ export default function PageHero({
             <Image src={image} alt="" fill priority sizes="100vw" className={`object-cover ${imageClass ?? `animate-kenburns ${bright ? "object-[78%_center]" : ""}`}`} />
           )}
           {bright ? (
-            <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(1,22,38,0.7),rgba(1,22,38,0.35)_45%,transparent_70%),linear-gradient(180deg,rgba(1,22,38,0.55),transparent_30%)] md:block" />
+            <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(1,22,38,0.7),rgba(1,22,38,0.35)_45%,transparent_70%),linear-gradient(180deg,rgb(1,22,38),rgba(1,22,38,0.6)_12%,transparent_35%)] md:block" />
           ) : (
             <>
               <div className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgba(1,37,56,0.6),rgba(1,37,56,0.35)_45%,rgba(1,37,56,0.95))] md:block" />
@@ -61,7 +64,7 @@ export default function PageHero({
             tall ? "" : "max-md:text-center"
           }`}
         >
-          <nav className="animate-hero-rise mb-6 text-xs uppercase tracking-wide text-[#d5e6f0] max-md:hidden">
+          <nav className={`animate-hero-rise mb-6 uppercase ${imageClass ? "text-[17px] font-medium" : "text-xs"} tracking-wide text-[#d5e6f0] max-md:hidden`}>
             {crumbs.map((c, i) => (
               <span key={c.label}>
                 {c.href ? (
@@ -83,7 +86,7 @@ export default function PageHero({
           >
             {title}
           </h1>
-          {bright && (
+          {bright && !imageClass && (
             <span
               aria-hidden
               className="animate-hero-rise mt-8 block h-1 w-24 rounded-full bg-gold max-md:mt-6"

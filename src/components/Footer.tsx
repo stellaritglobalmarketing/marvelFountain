@@ -16,8 +16,8 @@ function SocialIcon({ link }: { link: NavLink }) {
 function LinkColumn({ title, links, external }: { title: string; links: NavLink[]; external?: boolean }) {
   return (
     <div>
-      <h5 className="text-ink mb-4.5 text-[14px] tracking-wide uppercase font-semibold">{title}</h5>
-      <ul className="space-y-2.5">
+      <h5 className="text-ink mb-3 text-[14px] tracking-wide uppercase font-semibold">{title}</h5>
+      <ul className="space-y-1.5">
         {links.map((l, i) => (
           <li key={`${l.label}-${i}`}>
             {external ? (
@@ -49,14 +49,14 @@ export default async function Footer() {
   ]);
 
   return (
-    <footer data-sec="footer" className="on-dark bg-navy text-muted px-7 max-md:px-4 pt-15 pb-6 border-t border-line">
-      <div className="max-w-[1240px] mx-auto grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr] gap-11 pb-6">
+    <footer data-sec="footer" className="on-dark bg-navy text-muted px-7 max-md:px-4 pt-9 pb-4 border-t border-line">
+      <div className="max-w-[1240px] mx-auto grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr] gap-x-11 gap-y-7 pb-2">
         <div>
-          <div className="mb-3.5">
+          <div className="mb-2.5">
             <Image src="/logo-header.png" alt="Marvel Fountains logo" height={73} width={249} className="w-auto" style={{ height: "52px", width: "auto" }} />
           </div>
           <p className="text-[16px] font-medium">{settings.footer_tagline}</p>
-          <div className="mt-4 space-y-1.5 text-[14px]">
+          <div className="mt-3 space-y-1 text-[14px]">
             {settings.contact_address && <p>{settings.contact_address}</p>}
             {[settings.contact_phone, settings.contact_phone_2].filter(Boolean).map((p) => (
               <a key={p} href={`tel:${p!.replace(/[^\d+]/g, "")}`} className="block hover:text-gold-ink transition-colors">
@@ -75,9 +75,9 @@ export default async function Footer() {
         <LinkColumn title="Follow Us" links={social} external />
       </div>
       <div className="-mx-7 max-md:-mx-4">
-        <Wave variant="footer" className="h-20 max-md:h-12" />
+        <Wave variant="footer" className="h-12 max-md:h-8" />
       </div>
-      <div className="max-w-[1240px] mx-auto mt-5.5 text-center text-xs text-muted">
+      <div className="max-w-[1240px] mx-auto mt-3 text-center text-xs text-muted">
         © 2026 Marvel Fountains. All Rights Reserved.
       </div>
     </footer>

@@ -84,7 +84,7 @@ export default function HeaderClient({
       className={`on-dark fixed top-0 left-0 right-0 z-[100] transition-all duration-300 max-md:border-b max-md:border-line max-md:bg-paper max-md:shadow-none max-md:backdrop-filter-none ${
         isSolidState
           ? "bg-paper border-b border-line shadow-[0_8px_30px_rgba(1,37,56,0.08)] backdrop-blur-md"
-          : "bg-paper"
+          : "bg-gradient-to-b from-black/55 to-transparent" // see-through over the page hero until scrolled
       }`}
     >
       <div

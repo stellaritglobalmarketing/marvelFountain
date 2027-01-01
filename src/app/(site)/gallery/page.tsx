@@ -5,7 +5,7 @@ import CtaSection from "@/components/CtaSection";
 import PageHero from "@/components/PageHero";
 import PhotoGallery from "@/components/PhotoGallery";
 import VideoGallery from "@/components/VideoGallery";
-import { getGalleryCategories, getGalleryPhotos, getSettings, getVideos } from "@/lib/queries";
+import { getGalleryCategories, getGalleryPhotos, getVideos } from "@/lib/queries";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Gallery | Marvel Fountains" };
@@ -19,19 +19,21 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 }
 
 export default async function GalleryPage() {
-  const [galleryPhotos, photoCategories, galleryVideos, settings] = await Promise.all([
+  const [galleryPhotos, photoCategories, galleryVideos] = await Promise.all([
     getGalleryPhotos(),
     getGalleryCategories(),
     getVideos(),
-    getSettings(),
   ]);
 
   return (
     <>
       <Header title="Gallery" />
       <PageHero
+        bright
+        imageClass="object-center"
+        heightClass="md:min-h-[calc(26.75vw+40px)]"
         title="Gallery"
-        image={settings.hero_image_gallery ?? ""}
+        image="/media/hero/gallery-show.jpg"
         crumbs={[{ label: "Home", href: "/" }, { label: "Gallery" }]}
       >
         <div className="flex gap-6 text-sm">

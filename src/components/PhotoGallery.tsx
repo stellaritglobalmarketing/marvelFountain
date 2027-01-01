@@ -109,15 +109,9 @@ export default function PhotoGallery({
                 sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/10 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
               <span className="absolute right-3 top-3 flex h-9 w-9 scale-75 items-center justify-center rounded-full bg-white/15 text-white opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
                 <Expand size={16} />
               </span>
-              <div className="absolute bottom-0 left-0 right-0 p-4 max-sm:p-3">
-                <span className="mb-2 block h-0.5 w-5 bg-gold transition-[width] duration-500 group-hover:w-10" />
-                <div className="text-[10px] font-semibold uppercase tracking-[2px] text-gold">{img.category}</div>
-                <div className="mt-0.5 text-[14px] font-medium leading-snug text-white sm:text-[16px]">{img.alt}</div>
-              </div>
             </motion.button>
           ))}
         </AnimatePresence>
@@ -148,9 +142,7 @@ export default function PhotoGallery({
             </motion.div>
 
             <div className="absolute bottom-6 left-0 right-0 text-center">
-              <div className="text-[11px] font-semibold uppercase tracking-[2px] text-gold">{current.category}</div>
-              <div className="mt-1 text-white">{current.alt}</div>
-              <div className="mt-1 text-xs text-muted">
+              <div className="text-xs text-muted">
                 {lightbox! + 1} / {visible.length}
               </div>
             </div>
